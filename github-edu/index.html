@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="台灣老師申請 GitHub Education 教師方案的七步實戰筆記：避開五大秒退地雷、中英表單對照、手機並排拍照技巧，附本機版 A4 英文參考翻譯頁產生器。">
+  <title>步驟 1：申請前先避開五個地雷｜GitHub 教師方案申請筆記</title>
+  <link rel="canonical" href="https://hiakai.tw/github-edu/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3Ee%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <a class="skip-link visually-hidden" href="#step-container">跳到主要內容</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-row">
+          <a class="home-link" href="../">hiakai.tw</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="page-kicker">研習筆記</span>
+        </div>
+        <h1 class="site-title">GitHub Education 教師方案申請指南</h1>
+        <p class="site-subtitle">從被系統秒退到一次過關的七步實戰整理，跟著做就不會漏東西。</p>
+      </div>
+    </header>
+
+    <nav class="stepper-bar" aria-label="申請步驟">
+      <div class="stepper-inner">
+        <div class="progress-meta">
+          <span id="step-counter" class="step-counter">步驟 1 / 7</span>
+          <progress id="step-progress" max="7" value="1">1 / 7</progress>
+        </div>
+        <ol class="step-tabs" id="step-tabs">
+          <li><button type="button" class="step-tab" data-step="1" aria-current="step"><span class="tab-num">1</span><span class="tab-label">先看地雷</span></button></li>
+          <li><button type="button" class="step-tab" data-step="2"><span class="tab-num">2</span><span class="tab-label">姓名與帳單</span></button></li>
+          <li><button type="button" class="step-tab" data-step="3"><span class="tab-num">3</span><span class="tab-label">2FA 與重登</span></button></li>
+          <li><button type="button" class="step-tab" data-step="4"><span class="tab-num">4</span><span class="tab-label">證明與翻譯</span></button></li>
+          <li><button type="button" class="step-tab" data-step="5"><span class="tab-num">5</span><span class="tab-label">填英文表單</span></button></li>
+          <li><button type="button" class="step-tab" data-step="6"><span class="tab-num">6</span><span class="tab-label">手機並排拍</span></button></li>
+          <li><button type="button" class="step-tab" data-step="7"><span class="tab-num">7</span><span class="tab-label">看懂結果</span></button></li>
+        </ol>
+      </div>
+    </nav>
+
+    <main id="step-container" class="main-wrap">
+      <!-- ==================== STEP 1 ==================== -->
+      <section class="step-panel" id="step-1" data-step="1" data-title="步驟 1：申請前先避開五個地雷">
+        <header class="panel-head">
+          <p class="step-tag">步驟 1 / 7</p>
+          <h2 tabindex="-1">申請前先看懂：為什麼大家第一次都會被秒退？</h2>
+        </header>
+
+        <p class="intro-text">
+          GitHub 給老師的教育方案很有誠意，通過後兩年內可以免費使用 <strong>GitHub Copilot Pro</strong>、私人倉庫開 <strong>GitHub Pages</strong>、每月 180 小時 Codespaces，帶班或帶社團還能把組織免費升級成 GitHub Team。
+        </p>
+        <p class="intro-text">
+          不過它的初審是自動系統先跑一遍，只要少做任何一個前置動作，送出兩分鐘內就會直接收到退件信。這份筆記把我自己踩過的坑整理成七步，照著順序走，十來分鐘就能搞定。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 210" role="img" aria-labelledby="svg-flow-title">
+            <title id="svg-flow-title">GitHub 教師申請完整流程圖：從前置設定、登出重登、準備雙語文件、手機拍照送到 72 小時開通</title>
+            <defs>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <!-- Background track -->
+            <rect x="8" y="14" width="804" height="182" rx="16" class="svg-canvas"/>
+            <!-- 4 main stage boxes -->
+            <g class="svg-node">
+              <rect x="28" y="42" width="165" height="118" rx="12" class="svg-box-accent"/>
+              <text x="110" y="68" text-anchor="middle" class="svg-badge-text">步驟 2 – 3</text>
+              <text x="110" y="96" text-anchor="middle" class="svg-heading">補資料＋開 2FA</text>
+              <text x="110" y="119" text-anchor="middle" class="svg-body">Profile / Billing 同名</text>
+              <text x="110" y="140" text-anchor="middle" class="svg-body">做完一定要登出重登</text>
+            </g>
+            <line x1="195" y1="101" x2="225" y2="101" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+            <g class="svg-node">
+              <rect x="230" y="42" width="165" height="118" rx="12" class="svg-box"/>
+              <text x="312" y="68" text-anchor="middle" class="svg-badge-text">步驟 4</text>
+              <text x="312" y="96" text-anchor="middle" class="svg-heading">原件＋英文翻譯</text>
+              <text x="312" y="119" text-anchor="middle" class="svg-body">用聘函/在職證明/課表</text>
+              <text x="312" y="140" text-anchor="middle" class="svg-body">印一張西元日期翻譯頁</text>
+            </g>
+            <line x1="397" y1="101" x2="427" y2="101" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+            <g class="svg-node">
+              <rect x="432" y="42" width="165" height="118" rx="12" class="svg-box"/>
+              <text x="514" y="68" text-anchor="middle" class="svg-badge-text">步驟 5 – 6</text>
+              <text x="514" y="96" text-anchor="middle" class="svg-heading">手機填表並排拍</text>
+              <text x="514" y="119" text-anchor="middle" class="svg-body">改用手機瀏覽器開相機</text>
+              <text x="514" y="140" text-anchor="middle" class="svg-body">兩張紙並排拍進同一張</text>
+            </g>
+            <line x1="599" y1="101" x2="629" y2="101" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+            <g class="svg-node">
+              <rect x="634" y="42" width="160" height="118" rx="12" class="svg-box-ok"/>
+              <text x="714" y="68" text-anchor="middle" class="svg-badge-ok">步驟 7</text>
+              <text x="714" y="96" text-anchor="middle" class="svg-heading">秒過 → 等開通</text>
+              <text x="714" y="119" text-anchor="middle" class="svg-body">看到 Approved 85%</text>
+              <text x="714" y="140" text-anchor="middle" class="svg-body">72 小時後領取福利</text>
+            </g>
+          </svg>
+          <figcaption>整個流程最花時間的其實是事前準備；前置都補齊後，送出當下幾分鐘內就會看到結果。</figcaption>
+        </figure>
+
+        <div class="callout callout-warn">
+          <h3>最常收到的 5 個秒退理由（先記起來）</h3>
+          <ol class="plain-list">
+            <li><strong>沒開二階段驗證（2FA）</strong>：帳號安全沒開 2FA，系統會直接擋。</li>
+            <li><strong>Billing 帳單姓名空白</strong>：不用綁信用卡，但帳單聯絡人的姓氏、名字與地址一定要填。</li>
+            <li><strong>Profile 名字留著暱稱</strong>：個人頁名稱要跟證件、翻譯頁完全對得起來，改完還要<strong>登出再重登</strong>。</li>
+            <li><strong>用電腦上傳截圖或 PDF</strong>：系統會要求改用「裝置相機」現場拍攝。</li>
+            <li><strong>只拍中文文件或沒日期的教師證</strong>：系統看不懂民國年，也常辨識不出中文校名；原件旁邊擺一張英文翻譯頁一起拍，成功率差很多。</li>
+          </ol>
+        </div>
+
+        <div class="demo-note">
+          <p><strong>本篇示範角色說明：</strong>底下的畫面範例會用虛擬老師「<strong>阿凱</strong>（範例拼音 <code>LIN A-KAI</code>）」、虛擬教育信箱 <code>akai@tmail.example.edu.tw</code>，搭配公開學校資料「宜蘭縣立中華國民中學」來示範。實際操作時，請換成你自己的護照英文拼音、學校資料與縣市教育信箱。</p>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>這一步確認好了再往下走</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-1-1" data-check="1-1">
+            <label for="chk-1-1">我已經有一個 GitHub 帳號，而且把自己的學校／縣市教育信箱（<code>.edu.tw</code>）加進帳號並驗證完成。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-1-2" data-check="1-2">
+            <label for="chk-1-2">手邊找得到一份寫有「姓名、學校名稱、今年日期」的在職證明、聘函、當期課表或薪資單。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 2 ==================== -->
+      <section class="step-panel" id="step-2" data-step="2" data-title="步驟 2：統一 Profile 與 Billing 姓名" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 2 / 7</p>
+          <h2 tabindex="-1">先補齊兩處設定：Public Profile 和 Billing 姓名要對齊</h2>
+        </header>
+
+        <p class="intro-text">
+          GitHub 審核時會把三個地方的名字放在一起比對：你的公開個人頁、帳單聯絡人，還有你拍上去的證明文件。只要其中一個還掛著帳號暱稱，就很容易被自動退件。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 230" role="img" aria-labelledby="svg-name-title">
+            <title id="svg-name-title">三處姓名對齊示意圖：Public Profile、Billing 帳單與證明翻譯頁統一使用護照英文姓名</title>
+            <rect x="8" y="10" width="804" height="210" rx="16" class="svg-canvas"/>
+            <!-- Box 1 -->
+            <rect x="30" y="34" width="225" height="145" rx="12" class="svg-box"/>
+            <text x="142" y="60" text-anchor="middle" class="svg-badge-text">位置 1：Public profile</text>
+            <text x="142" y="84" text-anchor="middle" class="svg-mono">settings/profile</text>
+            <rect x="52" y="102" width="181" height="36" rx="8" class="svg-field-ok"/>
+            <text x="142" y="125" text-anchor="middle" class="svg-field-text">Name: LIN A-KAI</text>
+            <text x="142" y="162" text-anchor="middle" class="svg-muted">不要寫暱稱或帳號 ID</text>
+
+            <!-- Equals -->
+            <text x="275" y="114" text-anchor="middle" class="svg-symbol">＝</text>
+
+            <!-- Box 2 -->
+            <rect x="296" y="34" width="228" height="145" rx="12" class="svg-box-accent"/>
+            <text x="410" y="60" text-anchor="middle" class="svg-badge-text">位置 2：Billing 帳單</text>
+            <text x="410" y="84" text-anchor="middle" class="svg-mono">billing/payment_information</text>
+            <rect x="316" y="98" width="88" height="32" rx="7" class="svg-field-ok"/>
+            <text x="360" y="119" text-anchor="middle" class="svg-field-sm">First: A-KAI</text>
+            <rect x="412" y="98" width="92" height="32" rx="7" class="svg-field-ok"/>
+            <text x="458" y="119" text-anchor="middle" class="svg-field-sm">Last: LIN</text>
+            <text x="410" y="156" text-anchor="middle" class="svg-body">地址填學校英文地址</text>
+            <text x="410" y="172" text-anchor="middle" class="svg-badge-ok">不需要綁信用卡！</text>
+
+            <!-- Equals -->
+            <text x="544" y="114" text-anchor="middle" class="svg-symbol">＝</text>
+
+            <!-- Box 3 -->
+            <rect x="564" y="34" width="226" height="145" rx="12" class="svg-box"/>
+            <text x="677" y="60" text-anchor="middle" class="svg-badge-text">位置 3：原件＋翻譯頁</text>
+            <text x="677" y="84" text-anchor="middle" class="svg-mono">手機並排拍照送出</text>
+            <rect x="584" y="102" width="186" height="36" rx="8" class="svg-field-ok"/>
+            <text x="677" y="125" text-anchor="middle" class="svg-field-text">LIN A-KAI (阿凱)</text>
+            <text x="677" y="162" text-anchor="middle" class="svg-muted">中英文同時對得起來</text>
+
+            <text x="410" y="205" text-anchor="middle" class="svg-footnote">註：上圖的 LIN A-KAI 為示範用拼音，實際請改填你護照上的英文姓名。</text>
+          </svg>
+          <figcaption>建議三個地方都統一用護照英文拼音，待 72 小時福利確定開通後，Profile 的公開姓名隨時可以改回暱稱。</figcaption>
+        </figure>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>A. 修改公開姓名（Public profile）</h3>
+            <p>打開 <a href="https://github.com/settings/profile" target="_blank" rel="noopener noreferrer">github.com/settings/profile</a>，把最上面的 <strong>Name</strong> 改成你的護照英文姓名（例如 <code>LIN A-KAI</code>），往下捲按 <strong>Update profile</strong> 存檔。</p>
+            <p class="small-tip">怕全名公開嗎？先撐過審核就好，開通之後再回來改掉不影響已拿到的資格。</p>
+          </div>
+
+          <div class="info-card">
+            <h3>B. 填寫 Billing 聯絡資料</h3>
+            <p>打開 <a href="https://github.com/settings/billing/payment_information" target="_blank" rel="noopener noreferrer">github.com/settings/billing/payment_information</a>，這頁<strong>不會叫你輸卡號</strong>，只要把以下必填格填完按 <strong>Save billing information</strong>：</p>
+            <dl class="kv-list">
+              <div><dt>First name *</dt><dd>名字拼音（例：<code>A-KAI</code>）</dd></div>
+              <div><dt>Last name *</dt><dd>姓氏拼音（例：<code>LIN</code>）</dd></div>
+              <div><dt>Address *</dt><dd>學校英文路名（例：<code>No. 100, Sec. 1, Nuzhong Rd.</code>）</dd></div>
+              <div><dt>City *</dt><dd>城市（例：<code>Yilan City</code>）</dd></div>
+              <div><dt>Country/Region *</dt><dd>選 <code>Taiwan</code></dd></div>
+              <div><dt>State / Postal</dt><dd>例：<code>Yilan County</code> / <code>26058</code></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 2 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-2-1" data-check="2-1">
+            <label for="chk-2-1">已將 <code>Public profile</code> 的 Name 改成與護照一致的英文姓名並儲存。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-2-2" data-check="2-2">
+            <label for="chk-2-2">已填完 <code>Billing information</code> 的姓名與學校英文地址並儲存（確認沒有綁信用卡）。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 3 ==================== -->
+      <section class="step-panel" id="step-3" data-step="3" data-title="步驟 3：開啟 2FA 並登出重登" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 3 / 7</p>
+          <h2 tabindex="-1">開啟二階段驗證（2FA），做完記得登出再重登</h2>
+        </header>
+
+        <p class="intro-text">
+          GitHub 規定申請教育帳號一定要開 2FA。打開 <a href="https://github.com/settings/security" target="_blank" rel="noopener noreferrer">github.com/settings/security</a>，點下綠色的 <strong>Enable two-factor authentication</strong>，拿出手機驗證器 App 掃描畫面上的 QR Code 就完成了。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 190" role="img" aria-labelledby="svg-2fa-title">
+            <title id="svg-2fa-title">二階段驗證設定步驟圖：掃描 QR Code、下載備援碼、登出後重新登入刷新狀態</title>
+            <rect x="8" y="10" width="804" height="170" rx="16" class="svg-canvas"/>
+
+            <rect x="28" y="34" width="215" height="122" rx="12" class="svg-box"/>
+            <text x="135" y="60" text-anchor="middle" class="svg-badge-text">1. 掃描綁定</text>
+            <text x="135" y="88" text-anchor="middle" class="svg-heading">驗證器 App 掃碼</text>
+            <text x="135" y="112" text-anchor="middle" class="svg-body">Google Authenticator</text>
+            <text x="135" y="132" text-anchor="middle" class="svg-body">輸入 6 位數驗證碼確認</text>
+
+            <line x1="246" y1="95" x2="294" y2="95" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+            <rect x="300" y="34" width="220" height="122" rx="12" class="svg-box"/>
+            <text x="410" y="60" text-anchor="middle" class="svg-badge-text">2. 存好備援碼</text>
+            <text x="410" y="88" text-anchor="middle" class="svg-heading">下載 Recovery codes</text>
+            <text x="410" y="112" text-anchor="middle" class="svg-body">換手機或誤刪 App 時</text>
+            <text x="410" y="132" text-anchor="middle" class="svg-body">靠這組檔案救回帳號</text>
+
+            <line x1="523" y1="95" x2="571" y2="95" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+            <rect x="577" y="34" width="215" height="122" rx="12" class="svg-box-warn"/>
+            <text x="684" y="60" text-anchor="middle" class="svg-badge-warn">3. 容易漏掉！</text>
+            <text x="684" y="88" text-anchor="middle" class="svg-heading">登出 → 重新登入</text>
+            <text x="684" y="112" text-anchor="middle" class="svg-body">改完 Profile / Billing / 2FA</text>
+            <text x="684" y="132" text-anchor="middle" class="svg-body">重登一次才會刷新狀態</text>
+          </svg>
+          <figcaption>GitHub 退件信裡特別強調：改完 Profile、Billing 與 2FA 後要「登出再重新登入」，建議到步驟 6 直接在手機重新登入，一次達成。</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>研習現場常被問的兩個問題</h3>
+          <ul class="plain-list">
+            <li><strong>Google Authenticator 裡面已經存很多組了，會不會有上限？</strong> 不會，官方沒有硬性組數上限，存幾十上百組都沒問題；記得在 App 裡把這組改個好認的名字（例如 <code>GitHub 教育帳號</code>）才好找。</li>
+            <li><strong>備援碼（Recovery codes）一定要下載嗎？</strong> 一定要！萬一手機遺失或重灌，沒有備援碼會非常難救回帳號。按 <strong>Download</strong> 存到自己的雲端硬碟或隨身碟就安心了。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 3 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-3-1" data-check="3-1">
+            <label for="chk-3-1">已經開啟二階段驗證（2FA），並把 Recovery codes 備援碼存到安全的地方。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-3-2" data-check="3-2">
+            <label for="chk-3-2">記住待會申請前要先「登出再重新登入」（或直接換用手機登入申請）。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 4 ==================== -->
+      <section class="step-panel" id="step-4" data-step="4" data-title="步驟 4：準備證明文件與英文翻譯頁" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 4 / 7</p>
+          <h2 tabindex="-1">準備在職證明，並印一張 A4 英文參考翻譯頁</h2>
+        </header>
+
+        <p class="intro-text">
+          台灣老師最常卡關的地方，就是拿「教師證」去拍。教師證上面只有名字跟發證日期，沒有寫目前服務哪一間學校，自動系統看了會直接退件。
+        </p>
+        <p class="intro-text">
+          另外，台灣的公文都寫「中華民國 115 年」，國外系統看不懂民國紀年，也常常認不出中文字。GitHub 官方在退件說明裡寫得很清楚：<strong>非英文的正式文件，可以把原件跟英文翻譯並排放在一起拍照</strong>。千萬不要直接去塗改公文原件，另外印一張乾淨的英文對照表放旁邊一起拍，最穩也最合規。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 220" role="img" aria-labelledby="svg-doc-title">
+            <title id="svg-doc-title">合格證明文件與易退件文件對照圖</title>
+            <rect x="8" y="10" width="804" height="200" rx="16" class="svg-canvas"/>
+
+            <!-- Left: Good -->
+            <rect x="28" y="30" width="372" height="160" rx="12" class="svg-box-ok"/>
+            <text x="50" y="58" class="svg-badge-ok">✓ 推薦使用的正式文件（同時具備三要素）</text>
+            <text x="50" y="86" class="svg-body-bold">三要素：你的姓名 ＋ 完整校名 ＋ 當學期／近期日期</text>
+            <text x="50" y="114" class="svg-body">• 當學年度聘函／派令（含政府或學校印信，最穩）</text>
+            <text x="50" y="138" class="svg-body">• 向人事室申請的「在職證明書」</text>
+            <text x="50" y="162" class="svg-body">• 當學期個人課表，或遮掉金額與個資的近期薪資單</text>
+
+            <!-- Right: Bad -->
+            <rect x="420" y="30" width="372" height="160" rx="12" class="svg-box-err"/>
+            <text x="442" y="58" class="svg-badge-err">✕ 很容易被自動退件的文件</text>
+            <text x="442" y="88" class="svg-body">• 單獨拍「台灣教師證」（沒寫學校、沒當期日期）</text>
+            <text x="442" y="114" class="svg-body">• 只有校徽沒有印出完整校名的識別證</text>
+            <text x="442" y="140" class="svg-body">• 只有民國年（如 115 年）、旁邊沒附西元翻譯</text>
+            <text x="442" y="166" class="svg-body">• 已經過期的舊聘書或去年的課表</text>
+          </svg>
+          <figcaption>拿正式中文公文或聘函當「原件」，旁邊配一張底下產生的「A4 英文翻譯頁」，同時解決中文字與民國年的辨識問題。</figcaption>
+        </figure>
+
+        <!-- ===== Built-in A4 English Translation Sheet Generator ===== -->
+        <div class="tool-card">
+          <div class="tool-head">
+            <div>
+              <h3>內建小工具：A4 英文參考翻譯頁產生器</h3>
+              <p class="tool-desc">幫你把中文公文重點與民國日期轉成西元對照表，印出來擺在原件旁邊就能拍。</p>
+            </div>
+            <span class="privacy-pill">純瀏覽器本機運算・不上傳・不存檔</span>
+          </div>
+
+          <p class="privacy-note">
+            安心提醒：你在這裡輸入的資料<strong>只會留在目前這個分頁畫面</strong>，不會傳到任何伺服器，也不會寫入瀏覽器紀錄；在學校公用電腦使用完畢，按「清空欄位」或關掉分頁就完全消失。<br>
+            <strong>不同文件都適用：</strong>選好你的文件類型後，原件上<strong>沒有的欄位直接留空</strong>（例如課表沒文號、在職證明沒結束日），預覽與列印表會自動把空白那一列隱藏起來。
+          </p>
+
+          <form id="translation-form" class="gen-form" aria-labelledby="gen-form-title">
+            <h4 id="gen-form-title" class="visually-hidden">英文參考翻譯頁資料表單</h4>
+
+            <div class="gen-toolbar">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-demo">載入阿凱示範資料</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-form">清空全部欄位</button>
+            </div>
+
+            <fieldset class="gen-group">
+              <legend>1. 選擇你的原件類型（會自動套用合適的英文說明）</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="f-doc-type">文件類型（英文 / 中文）</label>
+                  <select id="f-doc-type" name="docType">
+                    <option value="appointment">聘函 / 聘書 (Official Appointment Letter)</option>
+                    <option value="employment">在職證明書 (Certificate of Employment)</option>
+                    <option value="schedule">當學期教師課表 (Official Teaching Schedule)</option>
+                    <option value="paystub">近期薪資單・已遮蔽金額 (Institutional Pay Stub)</option>
+                    <option value="other">教職員服務證 / 其他在職文件 (Faculty Employment Document)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-issuer-zh">核發單位（中文，可填縣市政府或學校）</label>
+                  <input type="text" id="f-issuer-zh" name="issuerZh" autocomplete="off" value="宜蘭縣政府">
+                </div>
+                <div class="field">
+                  <label for="f-issuer-en">核發單位（英文，留空會自動隱藏）</label>
+                  <input type="text" id="f-issuer-en" name="issuerEn" autocomplete="off" value="Yilan County Government, Taiwan (R.O.C.)">
+                </div>
+                <div class="field">
+                  <label for="f-doc-no">文號或編號（選填，課表／薪資單直接留空）</label>
+                  <input type="text" id="f-doc-no" name="docNo" autocomplete="off" value="府教輔字第1150000000號">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="gen-group">
+              <legend>2. 教師與學校資料（請對齊 Profile 與 Billing）</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="f-name-zh">教師中文姓名</label>
+                  <input type="text" id="f-name-zh" name="nameZh" autocomplete="off" value="阿凱">
+                </div>
+                <div class="field">
+                  <label for="f-name-en">護照英文姓名（需與 GitHub Profile 一致）</label>
+                  <input type="text" id="f-name-en" name="nameEn" autocomplete="off" autocapitalize="characters" value="LIN A-KAI">
+                </div>
+                <div class="field">
+                  <label for="f-school-zh">學校中文全名</label>
+                  <input type="text" id="f-school-zh" name="schoolZh" autocomplete="off" value="宜蘭縣立中華國民中學">
+                </div>
+                <div class="field">
+                  <label for="f-school-en">學校英文全名（需與申請表單一致）</label>
+                  <input type="text" id="f-school-en" name="schoolEn" autocomplete="off" value="Yilan County Chunghua Junior High School">
+                </div>
+                <div class="field field-wide">
+                  <label for="f-school-addr">學校英文地址（選填，留空會自動隱藏）</label>
+                  <input type="text" id="f-school-addr" name="schoolAddr" autocomplete="off" value="No. 100, Sec. 1, Nuzhong Rd., Yilan City, Yilan County 26058, Taiwan">
+                </div>
+                <div class="field">
+                  <label for="f-role-en">職稱（英文）</label>
+                  <input type="text" id="f-role-en" name="roleEn" autocomplete="off" value="Teacher / Faculty Member">
+                </div>
+                <div class="field">
+                  <label for="f-dept">領域、科目或備註（選填，留空隱藏）</label>
+                  <input type="text" id="f-dept" name="dept" autocomplete="off" value="Mathematics Domain (數學領域)">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="gen-group">
+              <legend>3. 民國日期自動轉西元（沒有的日期可留空，至少填一組近期日期即可）</legend>
+              <div class="date-row-grid">
+                <div class="date-cluster">
+                  <p class="cluster-label">發文／開立／發薪日（民國 年 / 月 / 日，日可留空）</p>
+                  <div class="ymd-inputs">
+                    <label class="mini-field"><span>民國年</span><input type="text" inputmode="numeric" id="f-issue-y" value="115" maxlength="3"></label>
+                    <label class="mini-field"><span>月</span><input type="text" inputmode="numeric" id="f-issue-m" value="8" maxlength="2"></label>
+                    <label class="mini-field"><span>日(選填)</span><input type="text" inputmode="numeric" id="f-issue-d" value="27" maxlength="2"></label>
+                  </div>
+                  <p class="converted-preview" id="preview-issue-date" aria-live="polite"></p>
+                </div>
+
+                <div class="date-cluster">
+                  <p class="cluster-label">效期／學期開始（選填，民國 年 / 月 / 日）</p>
+                  <div class="ymd-inputs">
+                    <label class="mini-field"><span>民國年</span><input type="text" inputmode="numeric" id="f-start-y" value="115" maxlength="3"></label>
+                    <label class="mini-field"><span>月</span><input type="text" inputmode="numeric" id="f-start-m" value="8" maxlength="2"></label>
+                    <label class="mini-field"><span>日(選填)</span><input type="text" inputmode="numeric" id="f-start-d" value="1" maxlength="2"></label>
+                  </div>
+                  <p class="converted-preview" id="preview-start-date" aria-live="polite"></p>
+                </div>
+
+                <div class="date-cluster">
+                  <p class="cluster-label">效期／學期結束（選填，在職證明可留空）</p>
+                  <div class="ymd-inputs">
+                    <label class="mini-field"><span>民國年</span><input type="text" inputmode="numeric" id="f-end-y" value="116" maxlength="3"></label>
+                    <label class="mini-field"><span>月</span><input type="text" inputmode="numeric" id="f-end-m" value="7" maxlength="2"></label>
+                    <label class="mini-field"><span>日(選填)</span><input type="text" inputmode="numeric" id="f-end-d" value="31" maxlength="2"></label>
+                  </div>
+                  <p class="converted-preview" id="preview-end-date" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field field-wide" style="margin-block-start: 1rem;">
+                <label for="f-summary-en">英文內容簡述（切換上方文件類型會自動帶入對應句型，也可自行修改）</label>
+                <textarea id="f-summary-en" name="summaryEn" rows="3">This document verifies that the named teacher is officially appointed and currently employed at the above-mentioned school for the specified academic year.</textarea>
+              </div>
+            </fieldset>
+
+            <div class="print-actions">
+              <button type="button" class="btn btn-primary" id="btn-print-sheet">列印 A4 英文參考翻譯頁（或另存 PDF）</button>
+              <span class="print-hint">按下後只會印出下方這張乾淨的 A4 翻譯文件，不會印出網頁選單。</span>
+            </div>
+          </form>
+
+          <!-- Live preview of the printable A4 sheet -->
+          <div class="sheet-preview-wrap">
+            <p class="preview-caption">即時預覽（列印成品會自動排版為 A4 直式一頁；留空的項目不會印出）</p>
+            <article class="translation-sheet" id="print-sheet" lang="en">
+              <header class="sheet-header">
+                <h4 class="sheet-title">English Reference Translation</h4>
+                <p class="sheet-sub">Accompanying translation for the original official document (<span id="out-header-doc">宜蘭縣政府 聘函 / 聘書</span>)</p>
+              </header>
+              <table class="sheet-table">
+                <tbody>
+                  <tr><th scope="row">Document Type</th><td id="out-doc-type"></td></tr>
+                  <tr id="row-issuer"><th scope="row">Issuing Authority</th><td id="out-issuer"></td></tr>
+                  <tr id="row-doc-no"><th scope="row">Document Number</th><td id="out-doc-no"></td></tr>
+                  <tr id="row-issue-date"><th scope="row" id="label-issue-date">Issue Date</th><td class="sheet-strong" id="out-issue-date"></td></tr>
+                  <tr><th scope="row">School Name</th><td class="sheet-strong" id="out-school"></td></tr>
+                  <tr id="row-addr"><th scope="row">School Address</th><td id="out-addr"></td></tr>
+                  <tr><th scope="row">Faculty Name &amp; Role</th><td class="sheet-strong" id="out-faculty"></td></tr>
+                  <tr id="row-dept"><th scope="row">Department / Note</th><td id="out-dept"></td></tr>
+                  <tr id="row-term"><th scope="row">Term / Academic Period</th><td class="sheet-strong" id="out-term"></td></tr>
+                </tbody>
+              </table>
+              <div class="sheet-summary" id="box-summary">
+                <strong>Summary Translation:</strong>
+                <p id="out-summary"></p>
+              </div>
+              <p class="sheet-footnote">
+                Note: This sheet is a faithful English reference translation prepared solely to accompany the unaltered original Chinese official document shown beside it. ROC calendar dates have been converted to Gregorian dates (ROC Year + 1911 = Gregorian Year).
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 4 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-4-1" data-check="4-1">
+            <label for="chk-4-1">已經備妥中文正式在職文件原件（印信、姓名、校名、日期都看得到）。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-4-2" data-check="4-2">
+            <label for="chk-4-2">已將這張「英文參考翻譯頁」印成 A4 紙本（或準備好顯示在另一台螢幕上）。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 5 ==================== -->
+      <section class="step-panel" id="step-5" data-step="5" data-title="步驟 5：填寫英文申請表單" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 5 / 7</p>
+          <h2 tabindex="-1">看懂英文申請表單：兩頁只要填這幾個格子</h2>
+        </header>
+
+        <p class="intro-text">
+          前往 <a href="https://github.com/settings/education/benefits" target="_blank" rel="noopener noreferrer">github.com/settings/education/benefits</a>，點下 <strong>Start an application</strong>。別被整頁英文嚇到，下面直接用「中華國中＋阿凱」示範每一格怎麼填。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 350" role="img" aria-labelledby="svg-form-title">
+            <title id="svg-form-title">GitHub 教育申請表單中英對照示意圖：第一頁身分與學校防雷、第二頁學校官網與信箱格式範例</title>
+            <rect x="8" y="8" width="804" height="334" rx="16" class="svg-canvas"/>
+
+            <!-- Left mock: Page 1 -->
+            <rect x="26" y="26" width="368" height="298" rx="12" class="svg-box"/>
+            <text x="46" y="52" class="svg-badge-text">表單第 1 頁：身分與學校</text>
+
+            <text x="46" y="80" class="svg-label">Select your role in education *</text>
+            <rect x="46" y="88" width="110" height="30" rx="6" class="svg-field-ok"/>
+            <text x="101" y="108" text-anchor="middle" class="svg-field-sm">● Teacher</text>
+            <rect x="166" y="88" width="110" height="30" rx="6" class="svg-field-muted"/>
+            <text x="221" y="108" text-anchor="middle" class="svg-muted">○ Student</text>
+
+            <rect x="46" y="130" width="328" height="58" rx="8" class="svg-box-warn"/>
+            <text x="58" y="150" class="svg-badge-warn">⚠ 縣市共用信箱防雷區！</text>
+            <text x="58" y="168" class="svg-small">系統常會誤猜成同縣市別所學校，請忽略</text>
+            <text x="58" y="182" class="svg-small">不要亂按「Select this school」</text>
+
+            <text x="46" y="208" class="svg-label">What is the name of your school? *</text>
+            <rect x="46" y="216" width="328" height="34" rx="6" class="svg-field-ok"/>
+            <text x="58" y="238" class="svg-field-sm">Yilan County Chunghua Junior High School</text>
+
+            <text x="46" y="270" class="svg-label">What is your school email address? *</text>
+            <rect x="46" y="278" width="328" height="30" rx="6" class="svg-field-muted"/>
+            <text x="58" y="298" class="svg-mono">akai@tmail.example.edu.tw</text>
+
+            <!-- Right mock: Page 2 -->
+            <rect x="414" y="26" width="380" height="298" rx="12" class="svg-box"/>
+            <text x="434" y="52" class="svg-badge-text">表單第 2 頁：補填學校資料（清單找不到學校時出現）</text>
+
+            <text x="434" y="78" class="svg-label">School's website（學校官網）</text>
+            <rect x="434" y="84" width="340" height="26" rx="6" class="svg-field-muted"/>
+            <text x="444" y="101" class="svg-mono">https://www.chjh.ilc.edu.tw</text>
+
+            <text x="434" y="128" class="svg-label">Teacher email / Student email（⚠ 只是格式範例！）</text>
+            <rect x="434" y="134" width="166" height="26" rx="6" class="svg-field-ok"/>
+            <text x="442" y="151" class="svg-mono-sm">name@tmail.example.edu.tw</text>
+            <rect x="608" y="134" width="166" height="26" rx="6" class="svg-field-ok"/>
+            <text x="616" y="151" class="svg-mono-sm">name@smail.example.edu.tw</text>
+
+            <text x="434" y="180" class="svg-label">Describe your school * / Enrolled students *</text>
+            <rect x="434" y="186" width="166" height="26" rx="6" class="svg-field-muted"/>
+            <text x="444" y="203" class="svg-field-sm">High school（中等教育）</text>
+            <rect x="608" y="186" width="166" height="26" rx="6" class="svg-field-muted"/>
+            <text x="618" y="203" class="svg-field-sm">500 - 1,000（全校人數）</text>
+
+            <text x="434" y="232" class="svg-label">Street address / City * / Country *</text>
+            <rect x="434" y="238" width="340" height="26" rx="6" class="svg-field-muted"/>
+            <text x="444" y="255" class="svg-mono-sm">No. 100, Sec. 1, Nuzhong Rd., Yilan City</text>
+            <rect x="434" y="272" width="166" height="26" rx="6" class="svg-field-muted"/>
+            <text x="444" y="289" class="svg-field-sm">State: Yilan County</text>
+            <rect x="608" y="272" width="166" height="26" rx="6" class="svg-field-muted"/>
+            <text x="618" y="289" class="svg-field-sm">Country: Taiwan</text>
+          </svg>
+          <figcaption>第 2 頁常讓老師困惑的「學生信箱」，其實只是問學校配給學生的網域格式，前面直接打 <code>name@</code> 就好，不用填任何真實學生帳號。</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>三個現場最常問的填表細節</h3>
+          <ul class="plain-list">
+            <li><strong>為什麼學校清單跳出別所學校？</strong> 台灣各縣市教育信箱（像宜蘭的 <code>tmail.ilc.edu.tw</code>）是全縣老師共用，系統只認信箱後綴，常會把全縣都猜成某間國小。別點它，自己在輸入框打上你真正的<strong>英文完整校名</strong>就好。</li>
+            <li><strong>國中在 <code>How would you describe your school?</code> 要選哪個？</strong> 下拉選單只有三個選項：大學（Higher-education）、中學（High school）、補習班或訓練營（Informal），國中直接選 <strong><code>High school</code></strong>。</li>
+            <li><strong><code>Share Location</code> 定位按鈕要按嗎？</strong> 系統若跳出定位要求就按允許；在家裡申請如果被問為什麼不在校區內，照實選校外準備教材或工作即可。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 5 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-5-1" data-check="5-1">
+            <label for="chk-5-1">身分確認點選 <strong>Teacher</strong>，且輸入正確的學校英文全名（沒誤點系統亂猜的別校）。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-5-2" data-check="5-2">
+            <label for="chk-5-2">若出現第 2 頁學校資訊表，已填完官網、信箱格式範例、人數區間與英文地址。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 6 ==================== -->
+      <section class="step-panel" id="step-6" data-step="6" data-title="步驟 6：用手機相機並排拍照送出" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 6 / 7</p>
+          <h2 tabindex="-1">最關鍵的一步：拿手機開網頁，把兩張紙並排拍進去</h2>
+        </header>
+
+        <p class="intro-text">
+          如果你剛剛都是在電腦上做設定，到這一步建議直接<strong>拿出手機</strong>，用手機瀏覽器登入 <code>github.com/settings/education/benefits</code>（剛好也順便完成步驟 3 要求的「重新登入」）。
+        </p>
+        <p class="intro-text">
+          因為系統現在很嚴格，電腦直接選檔上傳截圖或掃描 PDF 幾乎都會收到 <em>Please use your device camera</em> 的退件。用手機相機直接拍桌上兩張紙，一次過關的機率最高。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 290" role="img" aria-labelledby="svg-photo-title">
+            <title id="svg-photo-title">手機並排拍照構圖對比圖：左圖為中文公文與英文翻譯頁並排清晰入鏡，右圖列出截圖、反光與裁切等失敗範例</title>
+            <rect x="8" y="8" width="804" height="274" rx="16" class="svg-canvas"/>
+
+            <!-- Left: Correct shot -->
+            <rect x="28" y="26" width="460" height="238" rx="14" class="svg-box-ok"/>
+            <text x="48" y="54" class="svg-badge-ok">✓ 正確拍法：手機橫拍，兩張紙並排完整入鏡</text>
+
+            <!-- Camera viewfinder frame -->
+            <rect x="48" y="70" width="420" height="176" rx="10" class="svg-desk"/>
+            <!-- Corner brackets -->
+            <path d="M58 92 V78 H72 M458 92 V78 H444 M58 224 V238 H72 M458 224 V238 H444" class="svg-bracket" fill="none"/>
+
+            <!-- Paper 1: Chinese official letter -->
+            <rect x="74" y="86" width="174" height="144" rx="4" class="svg-paper"/>
+            <text x="161" y="106" text-anchor="middle" class="svg-paper-title">中文正式公文／聘函</text>
+            <line x1="88" y1="114" x2="234" y2="114" class="svg-paper-line"/>
+            <text x="90" y="132" class="svg-paper-text">中華國民中學</text>
+            <text x="90" y="148" class="svg-paper-text">阿凱 教師</text>
+            <text x="90" y="164" class="svg-paper-text">115年8月27日</text>
+            <text x="90" y="180" class="svg-paper-text">聘期 115/8/1–116/7/31</text>
+            <!-- Red seal -->
+            <rect x="190" y="128" width="42" height="42" rx="3" class="svg-seal"/>
+            <text x="211" y="153" text-anchor="middle" class="svg-seal-text">機關印</text>
+            <text x="161" y="218" text-anchor="middle" class="svg-paper-foot">原件不塗改</text>
+
+            <!-- Paper 2: English translation sheet -->
+            <rect x="268" y="86" width="174" height="144" rx="4" class="svg-paper"/>
+            <text x="355" y="106" text-anchor="middle" class="svg-paper-title">English Translation</text>
+            <line x1="282" y1="114" x2="428" y2="114" class="svg-paper-line"/>
+            <text x="284" y="132" class="svg-paper-en">Chunghua Junior</text>
+            <text x="284" y="146" class="svg-paper-en">High School</text>
+            <text x="284" y="164" class="svg-paper-en-bold">LIN A-KAI (阿凱)</text>
+            <text x="284" y="182" class="svg-paper-en">Aug 27, 2026</text>
+            <text x="284" y="198" class="svg-paper-en">2026–2027 Term</text>
+            <text x="355" y="218" text-anchor="middle" class="svg-paper-foot">西元日期＋英文校名</text>
+
+            <!-- Right: Wrong examples -->
+            <rect x="506" y="26" width="288" height="238" rx="14" class="svg-box-err"/>
+            <text x="526" y="54" class="svg-badge-err">✕ 這些拍法容易失敗</text>
+
+            <rect x="526" y="72" width="248" height="48" rx="8" class="svg-box"/>
+            <text x="540" y="93" class="svg-body-bold">1. 直接上傳電腦截圖 / PDF</text>
+            <text x="540" y="111" class="svg-small">系統會擋並要求用相機拍</text>
+
+            <rect x="526" y="132" width="248" height="48" rx="8" class="svg-box"/>
+            <text x="540" y="153" class="svg-body-bold">2. 燈光反光或文字糊掉</text>
+            <text x="540" y="171" class="svg-small">校名、姓名、西元日期一糊就辨識失敗</text>
+
+            <rect x="526" y="192" width="248" height="48" rx="8" class="svg-box"/>
+            <text x="540" y="213" class="svg-body-bold">3. 四角被切掉或只拍局部</text>
+            <text x="540" y="231" class="svg-small">把兩張紙鋪平，整張完整拍進去</text>
+          </svg>
+          <figcaption>建議把手機打橫拿、站在光線均勻不反光的位置由上往下拍，拍完放大確認英文校名、英文姓名和西元日期都清楚再按送出。</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>送出前 10 秒最後檢查</h3>
+          <ul class="plain-list">
+            <li>如果用的是<strong>薪資單</strong>，拍照前拿便利貼蓋住金額、帳號跟身分證字號就好，別把姓名、校名或發薪日期蓋掉了。</li>
+            <li>證明類型選單（Proof type）依你的文件選最接近的項目（例如 <code>Dated school ID</code>、<code>Employment letter</code> 或 <code>Other</code>）。</li>
+            <li>按下送出後，看到綠色提示 <strong><code>Your application has been submitted.</code></strong> 就代表送出成功，等 1 到 2 分鐘重新整理頁面看結果。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 6 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-6-1" data-check="6-1">
+            <label for="chk-6-1">已用手機瀏覽器重新登入 GitHub 並開啟相機拍攝。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-6-2" data-check="6-2">
+            <label for="chk-6-2">照片內同時包含中文原件與英文翻譯頁，文字清晰不反光，並已按下送出。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 7 ==================== -->
+      <section class="step-panel" id="step-7" data-step="7" data-title="步驟 7：看懂審核狀態與領取福利" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 7 / 7</p>
+          <h2 tabindex="-1">看懂審核畫面：看到 85% 綠條其實已經過關了！</h2>
+        </header>
+
+        <p class="intro-text">
+          送出大約一兩分鐘後，重新整理 <a href="https://github.com/settings/education/benefits" target="_blank" rel="noopener noreferrer">Education Benefits 頁面</a>。前面步驟都照做的話，通常會馬上看到綠色的 <strong>Approved</strong>。
+        </p>
+
+        <figure class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 820 260" role="img" aria-labelledby="svg-status-title">
+            <title id="svg-status-title">GitHub Education 審核畫面解讀圖：上方綠色 Approved 與 85% 進度條代表已通過並等待 72 小時開通，下方紅色 Rejected 僅為先前歷史紀錄</title>
+            <rect x="8" y="8" width="804" height="244" rx="16" class="svg-canvas"/>
+
+            <!-- Approved row -->
+            <rect x="28" y="26" width="764" height="148" rx="12" class="svg-box-ok"/>
+            <text x="50" y="54" class="svg-badge-ok">Approved</text>
+            <text x="148" y="54" class="svg-muted">Submitted 1 minute ago</text>
+            <!-- 85% progress bar -->
+            <rect x="520" y="42" width="246" height="12" rx="6" class="svg-bar-track"/>
+            <rect x="520" y="42" width="210" height="12" rx="6" class="svg-bar-ok"/>
+            <text x="643" y="72" text-anchor="middle" class="svg-small">↑ 進度條停在約 85% 是正常的！</text>
+
+            <rect x="50" y="84" width="716" height="72" rx="8" class="svg-box"/>
+            <text x="68" y="108" class="svg-body-bold">Awaiting Benefits (approved) · Application Type: Faculty</text>
+            <text x="68" y="130" class="svg-body">身分已驗證通過！系統會在 72 小時後自動開通所有教師福利。</text>
+            <text x="68" y="148" class="svg-small">效期為兩年（例如 2027/01/01 ～ 2029/01/01），到期時仍在任教再重新驗證即可續用。</text>
+
+            <!-- Old rejected row -->
+            <rect x="28" y="186" width="764" height="48" rx="10" class="svg-box"/>
+            <text x="50" y="215" class="svg-badge-err">Rejected</text>
+            <text x="142" y="215" class="svg-muted">Submitted 25 minutes ago</text>
+            <rect x="520" y="204" width="246" height="10" rx="5" class="svg-bar-err"/>
+            <text x="380" y="215" class="svg-small">← 之前失敗的舊紀錄，留在下面沒關係</text>
+          </svg>
+          <figcaption>看到 <code>Awaiting Benefits</code> 就代表已經通過，不用再點 <code>Start an application</code>，安心等 72 小時即可。</figcaption>
+        </figure>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>72 小時後去哪裡領福利？</h3>
+            <ul class="plain-list">
+              <li><strong>免費 GitHub Copilot Pro</strong>：<a href="https://github.com/github-copilot/free_signup" target="_blank" rel="noopener noreferrer">github.com/github-copilot/free_signup</a></li>
+              <li><strong>教師儀表板／升級組織為 GitHub Team</strong>：<a href="https://education.github.com/globalcampus/teacher" target="_blank" rel="noopener noreferrer">education.github.com/globalcampus/teacher</a></li>
+            </ul>
+            <p class="small-tip">如果是自己寫程式或架個人網站，不用特別開組織；有帶班、用 GitHub Classroom 派作業時再開組織升級就好。</p>
+          </div>
+
+          <div class="info-card">
+            <h3>過關後的隱私收尾（選做）</h3>
+            <ul class="plain-list">
+              <li><strong>不想公開真實姓名</strong>：等 72 小時福利確定開通後，可以回到 <code>Settings → Profile</code> 把 Name 改回暱稱（兩年後續期前記得改回來）。</li>
+              <li><strong>不想在 commit 露出教育信箱</strong>：到 <a href="https://github.com/settings/emails" target="_blank" rel="noopener noreferrer">Settings → Emails</a> 開啟 <em>Keep my email addresses private</em>，本機 Git 改用它給的 <code>@users.noreply.github.com</code> 信箱。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-ok">
+          <h3>恭喜完成！</h3>
+          <p>如果覺得這份筆記有幫上忙，歡迎直接把 <code>https://hiakai.tw/github-edu/</code> 分享給校內同事或研習夥伴。遇到被退件也別急，點開退件信裡的條列原因，通常補完少的那一項重拍就能過。</p>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>最後確認清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-7-1" data-check="7-1">
+            <label for="chk-7-1">頁面上已出現綠色的 <strong>Approved / Awaiting Benefits</strong>。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-7-2" data-check="7-2">
+            <label for="chk-7-2">已在行事曆記下 3 天後去領取免費 Copilot Pro。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Bottom Prev / Next pager -->
+      <nav class="step-pager" aria-label="上下步驟切換">
+        <button type="button" class="btn btn-secondary" id="btn-prev" disabled>← 上一步</button>
+        <span class="pager-status" id="pager-status" aria-live="polite">第 1 步，共 7 步</span>
+        <button type="button" class="btn btn-primary" id="btn-next">下一步 →</button>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p>整理自實戰申請經驗｜示範用虛擬姓名「阿凱」與虛擬信箱，無任何個人隱私資料。</p>
+      <p><a href="../">回到 hiakai.tw</a></p>
+    </footer>
+  </div>
+</body>
+</html>
