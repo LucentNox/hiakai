@@ -199,6 +199,7 @@ code {
 
 .app-shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto;
   min-block-size: 100dvh;
 }
@@ -214,6 +215,7 @@ code {
   margin-inline: auto;
   padding: 1.5rem clamp(1rem, 4vw, 2rem) 1.25rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
 }
 
@@ -272,6 +274,7 @@ code {
   margin-inline: auto;
   padding: 0.75rem clamp(1rem, 4vw, 2rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   min-inline-size: 0;
 }
@@ -377,12 +380,14 @@ progress#step-progress::-moz-progress-bar {
   margin-inline: auto;
   padding: clamp(1.25rem, 4vw, 2.5rem) clamp(0.875rem, 4vw, 2rem) 3rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-content: start;
 }
 
 .step-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.4rem;
   min-inline-size: 0;
   padding: clamp(1.15rem, 3.5vw, 2rem);
@@ -425,11 +430,15 @@ progress#step-progress::-moz-progress-bar {
 .diagram-card {
   margin: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   min-inline-size: 0;
 }
 
 .diagram-scroll {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
@@ -501,6 +510,7 @@ progress#step-progress::-moz-progress-bar {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem;
   min-inline-size: 0;
 }
@@ -562,6 +572,7 @@ progress#step-progress::-moz-progress-bar {
   background: var(--bg);
   border: 1px solid var(--border);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   align-content: start;
   min-inline-size: 0;
@@ -627,6 +638,7 @@ progress#step-progress::-moz-progress-bar {
   border: 1.5px solid var(--accent);
   background: var(--bg);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
   min-inline-size: 0;
 }
@@ -658,12 +670,16 @@ progress#step-progress::-moz-progress-bar {
 
 .prompt-box {
   margin: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   padding: 1rem 1.1rem;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border-strong);
   overflow-x: auto;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   font-size: 0.92rem;
@@ -686,6 +702,7 @@ progress#step-progress::-moz-progress-bar {
   border: 1px solid var(--border);
   background: var(--bg);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.7rem;
   min-inline-size: 0;
 }

@@ -8,8 +8,8 @@
   <title>步驟 1：申請前先避開五個地雷｜GitHub 教師方案申請筆記</title>
   <link rel="canonical" href="https://hiakai.tw/github-edu/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3Ee%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -574,9 +574,9 @@
 
         <figure class="diagram-card">
           <div class="diagram-scroll">
-            <svg class="diagram-svg" viewBox="0 0 820 260" role="img" aria-labelledby="svg-status-title">
+            <svg class="diagram-svg" viewBox="0 0 820 282" role="img" aria-labelledby="svg-status-title">
               <title id="svg-status-title">GitHub Education 審核畫面解讀圖：上方綠色 Approved 與 85% 進度條代表已通過並等待 72 小時開通，下方紅色 Rejected 僅為先前歷史紀錄</title>
-              <rect x="8" y="8" width="804" height="244" rx="16" class="svg-canvas"/>
+              <rect x="8" y="8" width="804" height="266" rx="16" class="svg-canvas"/>
 
               <rect x="28" y="26" width="764" height="148" rx="12" class="svg-box-ok"/>
               <text x="50" y="54" class="svg-badge-ok">Approved</text>
@@ -590,11 +590,11 @@
               <text x="68" y="130" class="svg-body">身分已驗證通過！系統會在 72 小時後自動開通所有教師福利。</text>
               <text x="68" y="148" class="svg-small">效期為兩年（例如 2027/01/01 ～ 2029/01/01），到期時仍在任教再重新驗證即可續用。</text>
 
-              <rect x="28" y="186" width="764" height="48" rx="10" class="svg-box"/>
-              <text x="50" y="215" class="svg-badge-err">Rejected</text>
-              <text x="142" y="215" class="svg-muted">Submitted 25 minutes ago</text>
-              <rect x="520" y="204" width="246" height="10" rx="5" class="svg-bar-err"/>
-              <text x="380" y="215" class="svg-small">← 之前失敗的舊紀錄，留在下面沒關係</text>
+              <rect x="28" y="186" width="764" height="70" rx="10" class="svg-box"/>
+              <text x="50" y="213" class="svg-badge-err">Rejected</text>
+              <text x="142" y="213" class="svg-muted">Submitted 25 minutes ago</text>
+              <rect x="520" y="203" width="246" height="10" rx="5" class="svg-bar-err"/>
+              <text x="50" y="241" class="svg-small">↑ 之前失敗的舊紀錄，留在下面沒關係，以最上面綠色 Approved 為準</text>
             </svg>
           </div>
           <figcaption>看到 <code>Awaiting Benefits</code> 就代表已經通過，不用再點 <code>Start an application</code>，安心等 72 小時即可。</figcaption>
