@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #f6f7f6;
+  --text-light: #172026;
+  --accent-light: #0f766e;
+
+  --bg-dark: #0e1416;
+  --text-dark: #e8eff0;
+  --accent-dark: #2dd4bf;
+
+  --bg: var(--bg-light);
+  --text: var(--text-light);
+  --accent: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --text: var(--text-dark);
+    --accent: var(--accent-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: clamp(1.5rem, 6vw, 4rem);
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  max-inline-size: 18ch;
+  font-size: clamp(2.25rem, 1.2rem + 4.5vw, 5.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.domain {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.72em;
+}
