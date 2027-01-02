@@ -16,7 +16,7 @@
 ## 3. 部署與打包架構
 
 - GitHub Pages 來源為 **GitHub Actions**（`.github/workflows/deploy.yml`）。
-- 建置腳本為 `node scripts/build-site.mjs`（零外部套件相依），會將網站靜態檔案複製到 `dist/`，並依 `redirects.json` 自動生成各 `<slug>/index.html`。
+- 建置腳本為 `node scripts/build-site.mjs`（零外部套件相依），會將網站靜態檔案複製到 `dist/`，依 `redirects.json` 自動生成各 `<slug>/index.html`，並自動掃描根目錄所有含 `index.html` 的子目錄與 `redirects.json` 寫入 `dist/link.html`（個人快速索引頁）。
 - `AGENTS.md`、`README.md`、`redirects.json`、`scripts/`、`.github/`、`dist/` 不會被發佈到公開網站上。
 - 修改建置流程或 `redirects.json` 後，可在本機執行 `node scripts/build-site.mjs` 驗證打包與防撞名檢查是否通過。
 

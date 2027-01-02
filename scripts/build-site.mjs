@@ -59,6 +59,57 @@ function escapeJsString(value) {
     .replace(/\u2029/g, '\\u2029');
 }
 
+function escapeJsonForScript(data) {
+  return JSON.stringify(data, null, 2)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function decodeHtmlEntities(value) {
+  return String(value || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
+}
+
+function cleanText(raw) {
+  return decodeHtmlEntities(String(raw || '').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractPageMeta(htmlPath, fallbackName) {
+  const html = fs.readFileSync(htmlPath, 'utf8');
+
+  const h1Match = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  const titleMatch = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const h1Text = h1Match ? cleanText(h1Match[1]) : '';
+  const titleText = titleMatch ? cleanText(titleMatch[1]) : '';
+
+  const title = (h1Text.length >= 2 && h1Text.length <= 80)
+    ? h1Text
+    : (titleText || fallbackName);
+
+  let description = '';
+  const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of metaTags) {
+    if (!/\bname\s*=\s*(?:"description"|'description')/i.test(tag)) continue;
+    const contentMatch = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (contentMatch) {
+      description = cleanText(contentMatch[1] ?? contentMatch[2] ?? '');
+      break;
+    }
+  }
+
+  return { title, description };
+}
+
 function isValidHttpUrl(value) {
   try {
     const parsed = new URL(value);
@@ -281,7 +332,13 @@ function build() {
     }
 
     seenSlugs.add(slug);
-    validatedRedirects.push({ slug, url, title, description });
+    validatedRedirects.push({
+      slug,
+      url,
+      title,
+      description,
+      updatedAt: typeof item?.updatedAt === 'string' ? item.updatedAt : '',
+    });
   }
 
   if (errors.length > 0) {
@@ -313,8 +370,60 @@ function build() {
     fs.writeFileSync(path.join(slugDir, 'index.html'), renderRedirectHtml(redirect), 'utf8');
   }
 
+  // Auto-scan root subdirectories containing index.html and inject live catalog into dist/link.html
+  const subpages = [];
+  for (const entry of rootEntries) {
+    if (!entry.isDirectory()) continue;
+    const lower = entry.name.toLowerCase();
+    if (EXCLUDED_FROM_PUBLISH.has(lower)) continue;
+    const indexHtmlPath = path.join(ROOT_DIR, entry.name, 'index.html');
+    if (!fs.existsSync(indexHtmlPath)) continue;
+
+    const meta = extractPageMeta(indexHtmlPath, entry.name);
+    subpages.push({
+      slug: entry.name,
+      href: `./${entry.name}/`,
+      url: `${SITE_ORIGIN}/${entry.name}/`,
+      title: meta.title,
+      description: meta.description,
+    });
+  }
+  subpages.sort((a, b) => a.slug.localeCompare(b.slug));
+
+  const distLinkHtmlPath = path.join(DIST_DIR, 'link.html');
+  if (fs.existsSync(distLinkHtmlPath)) {
+    const directoryPayload = {
+      generatedAt: new Date().toISOString(),
+      siteOrigin: SITE_ORIGIN,
+      subpages,
+      redirects: validatedRedirects
+        .map((r) => ({
+          slug: r.slug,
+          href: `./${r.slug}/`,
+          shortUrl: `${SITE_ORIGIN}/${r.slug}`,
+          url: r.url,
+          title: r.title,
+          description: r.description,
+          updatedAt: r.updatedAt,
+        }))
+        .sort((a, b) => a.slug.localeCompare(b.slug)),
+    };
+
+    const rawLinkHtml = fs.readFileSync(distLinkHtmlPath, 'utf8');
+    const dataScriptPattern = /(<script\b[^>]*\bid=["']site-directory-data["'][^>]*>)[\s\S]*?(<\/script>)/i;
+    if (!dataScriptPattern.test(rawLinkHtml)) {
+      throw new Error('link.html 缺少 <script id="site-directory-data" type="application/json"> 注入區塊。');
+    }
+    const updatedLinkHtml = rawLinkHtml.replace(
+      dataScriptPattern,
+      (_, openTag, closeTag) => `${openTag}\n${escapeJsonForScript(directoryPayload)}\n${closeTag}`,
+    );
+    fs.writeFileSync(distLinkHtmlPath, updatedLinkHtml, 'utf8');
+  }
+
   console.log(`✅ 建置完成：`);
   console.log(`   - 已複製網站項目 (${copiedEntries.length})：${copiedEntries.join(', ')}`);
+  console.log(`   - 已掃描子目錄網站 (${subpages.length})：${subpages.map((p) => p.slug).join(', ') || '（無）'}`);
   console.log(`   - 已產生轉址頁 (${validatedRedirects.length})：${validatedRedirects.map((r) => r.slug).join(', ') || '（尚無轉址）'}`);
 }
 
