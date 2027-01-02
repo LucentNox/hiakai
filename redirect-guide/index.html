@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="阿凱老師教學製作：在 GitHub Pages 純靜態網站打造免費自訂短網址轉址服務的七步實戰指南，包含防撞名設計、GitHub Actions 自動生成與線上管理表單。">
+  <title>步驟 1：看懂架構與避開四個誤區｜自訂短網址轉址教學</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3Er%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <a class="skip-link visually-hidden" href="#step-container">跳到主要內容</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-row">
+          <a class="home-link" href="../">回首頁</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="page-kicker">阿凱老師教學製作</span>
+        </div>
+        <h1 class="site-title">用 GitHub Pages 打造個人自訂短網址轉址服務</h1>
+        <p class="site-subtitle">免租主機、不改 DNS、不弄亂原網站子目錄，還能用手機線上新增轉址並自動防撞名的七步實作筆記。</p>
+      </div>
+    </header>
+
+    <nav class="stepper-bar" aria-label="實作步驟">
+      <div class="stepper-inner">
+        <div class="progress-meta">
+          <span id="step-counter" class="step-counter">步驟 1 / 7</span>
+          <progress id="step-progress" max="7" value="1">1 / 7</progress>
+        </div>
+        <ol class="step-tabs" id="step-tabs">
+          <li><button type="button" class="step-tab" data-step="1" aria-current="step"><span class="tab-num">1</span><span class="tab-label">看懂架構</span></button></li>
+          <li><button type="button" class="step-tab" data-step="2"><span class="tab-num">2</span><span class="tab-label">目錄與防撞名</span></button></li>
+          <li><button type="button" class="step-tab" data-step="3"><span class="tab-num">3</span><span class="tab-label">生成建置腳本</span></button></li>
+          <li><button type="button" class="step-tab" data-step="4"><span class="tab-num">4</span><span class="tab-label">線上管理表單</span></button></li>
+          <li><button type="button" class="step-tab" data-step="5"><span class="tab-num">5</span><span class="tab-label">切換部署來源</span></button></li>
+          <li><button type="button" class="step-tab" data-step="6"><span class="tab-num">6</span><span class="tab-label">申請最小 Token</span></button></li>
+          <li><button type="button" class="step-tab" data-step="7"><span class="tab-num">7</span><span class="tab-label">驗收與維護</span></button></li>
+        </ol>
+      </div>
+    </nav>
+
+    <main id="step-container" class="main-wrap">
+      <!-- ==================== STEP 1 ==================== -->
+      <section class="step-panel" id="step-1" data-step="1" data-title="步驟 1：看懂架構與避開四個誤區">
+        <header class="panel-head">
+          <p class="step-tag">步驟 1 / 7</p>
+          <h2 tabindex="-1">先看懂整體原理：為什麼純靜態網站也能做線上短網址？</h2>
+        </header>
+
+        <p class="intro-text">
+          如果你已經有一個用 <strong>GitHub Pages</strong> 架設的個人網站，想做到「輸入 <code>https://example.tw/demo</code>（或免買網域的 <code>https://your-id.github.io/demo</code>）就自動跳到指定教材或表單網址」，同時又想保留網站底下的各個子網頁不被覆蓋，完全不需要另外租主機或改動 DNS。
+        </p>
+        <p class="intro-text">
+          核心秘訣只有一句話：<strong>平常只維護一份 <code>redirects.json</code> 清單，把「生出轉址子資料夾」的工作交給 GitHub Actions 在雲端部署時自動完成</strong>；再做一個純前端線上表單，透過 GitHub API 直接改那份清單，連在手機上都能隨時新增短網址！
+        </p>
+
+        <figure class="diagram-card">
+          <div class="diagram-scroll">
+            <svg class="diagram-svg" viewBox="0 0 820 215" role="img" aria-labelledby="svg-arch-title">
+              <title id="svg-arch-title">純 GitHub 架構自訂轉址運作流程圖：線上表單即時檢查撞名並更新 redirects.json，由 GitHub Actions 在雲端生成各轉址頁面並以 HTTP 200 上線</title>
+              <defs>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <rect x="8" y="14" width="804" height="186" rx="16" class="svg-canvas"/>
+
+              <g class="svg-node">
+                <rect x="26" y="42" width="168" height="122" rx="12" class="svg-box-accent"/>
+                <text x="110" y="68" text-anchor="middle" class="svg-badge-text">1. 線上管理表單</text>
+                <text x="110" y="96" text-anchor="middle" class="svg-heading">輸入短名＋網址</text>
+                <text x="110" y="119" text-anchor="middle" class="svg-body">即時掃描根目錄防撞名</text>
+                <text x="110" y="140" text-anchor="middle" class="svg-body">手機／電腦都能操作</text>
+              </g>
+              <line x1="196" y1="103" x2="224" y2="103" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <g class="svg-node">
+                <rect x="228" y="42" width="168" height="122" rx="12" class="svg-box"/>
+                <text x="312" y="68" text-anchor="middle" class="svg-badge-text">2. GitHub API</text>
+                <text x="312" y="96" text-anchor="middle" class="svg-heading">更新清單檔</text>
+                <text x="312" y="119" text-anchor="middle" class="svg-body">只寫入 redirects.json</text>
+                <text x="312" y="140" text-anchor="middle" class="svg-body">倉庫不塞滿雜亂資料夾</text>
+              </g>
+              <line x1="398" y1="103" x2="426" y2="103" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <g class="svg-node">
+                <rect x="430" y="42" width="168" height="122" rx="12" class="svg-box"/>
+                <text x="514" y="68" text-anchor="middle" class="svg-badge-text">3. GitHub Actions</text>
+                <text x="514" y="96" text-anchor="middle" class="svg-heading">雲端組裝打包</text>
+                <text x="514" y="119" text-anchor="middle" class="svg-body">二次防撞名檢查</text>
+                <text x="514" y="140" text-anchor="middle" class="svg-body">生出 demo/index.html</text>
+              </g>
+              <line x1="600" y1="103" x2="628" y2="103" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <g class="svg-node">
+                <rect x="632" y="42" width="162" height="122" rx="12" class="svg-box-ok"/>
+                <text x="713" y="68" text-anchor="middle" class="svg-badge-ok">4. 自動上線</text>
+                <text x="713" y="96" text-anchor="middle" class="svg-heading">HTTP 200 轉址</text>
+                <text x="713" y="119" text-anchor="middle" class="svg-body">約 30–60 秒生效</text>
+                <text x="713" y="140" text-anchor="middle" class="svg-body">可自訂 LINE/FB 預覽</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>整套系統 100% 免費且留在同一個 GitHub 倉庫裡，連本機電腦關機時都能用手機新增短網址。（手機觀看時，圖解可左右滑動）</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>一定要買自訂網域才能做嗎？不用！三種網址都能套用</h3>
+          <ul class="plain-list">
+            <li><strong>完全免費（帳號主站）</strong>：建立與 GitHub 帳號同名的倉庫 <code>your-id.github.io</code>，短網址就是 <code>https://your-id.github.io/demo</code>（0 元免買網域，也不需 <code>CNAME</code> 檔）。</li>
+            <li><strong>完全免費（獨立小倉庫）</strong>：建立例如名為 <code>go</code> 的專案倉庫，短網址會是 <code>https://your-id.github.io/go/demo</code>（只需把腳本與管理頁的網站前綴設成 <code>https://your-id.github.io/go</code>）。</li>
+            <li><strong>進階好記（自訂網域）</strong>：若已購買個人網域（如 <code>example.tw</code>）並綁定 <code>CNAME</code>，就能擁有最簡短的 <code>https://example.tw/demo</code>。</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-warn">
+          <h3>動手前先避開這 4 個常見誤區</h3>
+          <ol class="plain-list">
+            <li><strong>用 <code>404.html</code> 攔截轉址</strong>：雖然不用建資料夾，但伺服器實際回傳的是 HTTP 404，分享到 LINE、Facebook 或部分工具時容易被當成失效連結。改用 Actions 在打包階段生成 <code>&lt;slug&gt;/index.html</code> 就能回傳正常的 <strong>HTTP 200</strong>。</li>
+            <li><strong>在同一個專案裡面再巢狀建第二個 Git 倉庫</strong>：容易讓 Git 狀態打架。管理表單直接當作主網站裡的一個普通子目錄（或獨立放在旁邊另一個資料夾），最單純不踩雷。</li>
+            <li><strong>把 GitHub Token 寫死在前端程式碼裡</strong>：就算倉庫設成 Private，發佈出來的網頁前端還是公開的！Token 必須只存在使用者自己的瀏覽器 <code>localStorage</code>，絕不能寫入原始碼。</li>
+            <li><strong>以為改用 Actions 就不能做線上表單</strong>：正好相反！因為只需要改單一的 <code>redirects.json</code>，線上表單用 GitHub API 寫入一個 JSON 檔，比手動建資料夾簡單又安全得多。</li>
+          </ol>
+        </div>
+
+        <div class="demo-note">
+          <p><strong>阿凱老師教學示範說明：</strong>本指南所有示範均已隱藏真實個人設定，改用虛構網域 <code>example.tw</code>、虛構 GitHub 倉庫 <code>your-id/your-site</code>、示範管理目錄 <code>url-panel/</code>、示範進入密碼 <code>1234</code> 與示範短網址 <code>example.tw/demo</code>。實際操作時，請全部換成你自己的名稱與設定。</p>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 1 確認清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-1-1" data-check="1-1">
+            <label for="chk-1-1">我已經有一個發佈在 GitHub Pages 的純靜態網站倉庫（例如 <code>your-id/your-site</code>）。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-1-2" data-check="1-2">
+            <label for="chk-1-2">理解這套方案的運作特性：免改 DNS、新增後約 30–60 秒生效、可自訂社群分享預覽文字。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 2 ==================== -->
+      <section class="step-panel" id="step-2" data-step="2" data-title="步驟 2：規劃目錄結構與雙重防撞名" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 2 / 7</p>
+          <h2 tabindex="-1">搞懂「倉庫原檔」與「上線網站」分離，順手做好雙重防撞名</h2>
+        </header>
+
+        <p class="intro-text">
+          很多人一開始聽不懂「為什麼倉庫裡沒看到短網址資料夾，網站上卻連得到？」關鍵在於 GitHub Pages 的兩種發佈模式差異：
+        </p>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>原本：Deploy from a branch（原檔直出）</h3>
+            <p>你的 <code>main</code> 分支裡有什麼，網站就原封不動端出什麼。想多一條轉址，本機就得多建一個資料夾，久了會跟自己寫的子網頁混成一團。</p>
+          </div>
+          <div class="info-card">
+            <h3>現在：GitHub Actions（雲端先組裝再上線）</h3>
+            <p>每次更新時，GitHub 雲端先跑建置腳本：把真正的網站檔案複製到暫存區 <code>dist/</code>，再照 <code>redirects.json</code> 自動長出各短網址目錄，順手過濾掉不該公開的設定檔！</p>
+          </div>
+        </div>
+
+        <figure class="diagram-card">
+          <div class="diagram-scroll">
+            <svg class="diagram-svg" viewBox="0 0 820 268" role="img" aria-labelledby="svg-tree-title">
+              <title id="svg-tree-title">Git 倉庫原始檔案與雲端打包後 dist 公開網站結構對照圖</title>
+              <rect x="8" y="8" width="804" height="252" rx="16" class="svg-canvas"/>
+
+              <!-- Left: Git Repo -->
+              <rect x="26" y="26" width="335" height="216" rx="12" class="svg-box"/>
+              <text x="46" y="52" class="svg-badge-text">你的 Git 倉庫（乾淨好整理）</text>
+              <text x="46" y="78" class="svg-mono">├── index.html / styles.css / CNAME</text>
+              <text x="46" y="100" class="svg-mono">├── about/          ← 你的子網頁</text>
+              <text x="46" y="122" class="svg-mono">├── url-panel/      ← 線上管理頁</text>
+              <rect x="40" y="136" width="305" height="92" rx="8" class="svg-box-warn"/>
+              <text x="52" y="156" class="svg-badge-warn">以下僅留倉庫，打包時自動排除不公開：</text>
+              <text x="52" y="178" class="svg-mono-sm">├── redirects.json  （轉址名單）</text>
+              <text x="52" y="198" class="svg-mono-sm">├── scripts/build-site.mjs</text>
+              <text x="52" y="218" class="svg-mono-sm">└── .github/workflows/deploy.yml、AGENTS.md</text>
+
+              <!-- Center Arrow -->
+              <line x1="366" y1="134" x2="438" y2="134" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+              <text x="402" y="114" text-anchor="middle" class="svg-badge-text">Actions</text>
+              <text x="402" y="128" text-anchor="middle" class="svg-small">雲端建置</text>
+
+              <!-- Right: Published dist/ -->
+              <rect x="444" y="26" width="350" height="216" rx="12" class="svg-box-ok"/>
+              <text x="464" y="52" class="svg-badge-ok">真正上線的網站 dist/（HTTP 200）</text>
+              <text x="464" y="78" class="svg-mono">├── index.html / styles.css / CNAME</text>
+              <text x="464" y="100" class="svg-mono">├── .nojekyll</text>
+              <text x="464" y="122" class="svg-mono">├── about/          ← 原本的子網頁</text>
+              <text x="464" y="144" class="svg-mono">├── url-panel/      ← 線上管理頁</text>
+              <rect x="458" y="158" width="320" height="70" rx="8" class="svg-box-accent"/>
+              <text x="470" y="178" class="svg-badge-text">依 redirects.json 自動生成：</text>
+              <text x="470" y="200" class="svg-mono-sm">├── demo/index.html → 跳轉目標網址</text>
+              <text x="470" y="218" class="svg-mono-sm">└── notes/index.html → 跳轉目標網址</text>
+            </svg>
+          </div>
+          <figcaption>打包階段會自動跳過 <code>redirects.json</code>、<code>README.md</code>、<code>AGENTS.md</code> 與 <code>scripts/</code>，所以公開網站上不會直接暴露這些管理檔。</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>雙向防撞名守則（絕不覆蓋子網頁）</h3>
+          <ul class="plain-list">
+            <li><strong>第一道防線（線上管理表單即時攔截）</strong>：輸入短名時自動統一轉小寫、限制英數字與 <code>-</code> / <code>_</code>，並即時比對倉庫根目錄的所有子目錄與檔案（如 <code>about</code>、<code>url-panel</code>、<code>index</code>）。只要不分大小寫撞名，立刻顯示紅字「此名稱不可用」。</li>
+            <li><strong>第二道防線（GitHub Actions 建置攔截）</strong>：萬一未來你先建了短網址 <code>demo</code>，半年後忘了又在本機新建 <code>demo/</code> 子網頁推上去，建置腳本會偵測衝突並主動中止該次部署，<strong>原本上線中的網站不會掛掉</strong>，等你處理完衝突再重推即可。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 2 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-2-1" data-check="2-1">
+            <label for="chk-2-1">已為自己的線上管理頁挑好一個不易撞名的子目錄名稱（不要只叫 <code>admin</code>，例如 <code>url-panel</code> 或自訂代號）。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-2-2" data-check="2-2">
+            <label for="chk-2-2">了解短網址統一採全小寫（避免 Windows 本機不分大小寫與 GitHub Pages 區分大小寫造成混亂）。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 3 ==================== -->
+      <section class="step-panel" id="step-3" data-step="3" data-title="步驟 3：建立轉址資料檔與雲端打包流程" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 3 / 7</p>
+          <h2 tabindex="-1">讓 AI 助手一次幫你建好建置腳本與 GitHub Actions</h2>
+        </header>
+
+        <p class="intro-text">
+          這一步只需要在你的網站倉庫裡新增 4 個檔案：轉址名單 <code>redirects.json</code>、零外部套件的打包腳本 <code>scripts/build-site.mjs</code>、自動部署設定 <code>.github/workflows/deploy.yml</code>，以及忽略打包暫存區的 <code>.gitignore</code>。
+        </p>
+
+        <div class="tool-card">
+          <div class="tool-head">
+            <div>
+              <h3>直接交給你的 AI 協作工具：建置與部署提示詞</h3>
+              <p class="tool-desc">把底下提示詞裡的 <code>example.tw</code> 換成你自己的網域後，直接貼給 Gemini、ChatGPT、Claude 或編輯器裡的 AI 助手即可產出完整檔案。</p>
+            </div>
+          </div>
+
+          <div class="prompt-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="prompt-build">複製這段建置提示詞</button>
+            <span class="copy-status" data-copy-status="prompt-build" role="status" aria-live="polite"></span>
+          </div>
+
+          <pre class="prompt-box"><code id="prompt-build">請幫我的 GitHub Pages 純靜態網站（網站前綴：https://example.tw，若無自訂網域請改為 https://your-id.github.io 或 https://your-id.github.io/go）建立一套自訂短網址轉址建置流程，請新增以下 4 個檔案：
+
+1. redirects.json：初始空的 JSON 結構（version: 1, updatedAt, redirects: []）。
+2. scripts/build-site.mjs：使用 Node.js 內建模組（零外部套件相依），執行時：
+   - 讀取根目錄檔案，複製網站公開檔到 dist/，並排除 .git、.github、README.md、AGENTS.md、redirects.json、scripts、dist、.gitignore 等內部檔案。
+   - 在 dist/ 寫入空白 .nojekyll。
+   - 驗證 redirects.json 每筆短網址：slug 僅限小寫英數字與 - / _、目標網址必須為 http:// 或 https://。
+   - 防撞名檢查（不分大小寫）：若任何 slug 與根目錄既有子目錄、檔案（含 .html 去副檔名）或系統保留名衝突，或 redirects.json 內重複，立刻印出清楚中文錯誤並以非 0 狀態碼中止建置，絕不覆蓋既有子目錄。
+   - 為每筆合法轉址生成 dist/&lt;slug&gt;/index.html（HTTP 200），包含：
+     * &lt;meta http-equiv="refresh" content="0; url=..."&gt; 與 window.location.replace(...)（做好 HTML 與 JS 字串跳脫防 XSS）
+     * 支援選填的 title 與 description，寫入 &lt;title&gt;、og:title、og:description 給 LINE / FB 預覽用
+     * 保留「若未自動跳轉，請點此連結」的極簡過渡畫面（支援淺色／深色模式）。
+3. .github/workflows/deploy.yml：監聽 main 分支 push 與 workflow_dispatch，使用 Node 22 執行 node scripts/build-site.mjs，並透過官方 configure-pages / upload-pages-artifact / deploy-pages 發佈 dist/。
+4. .gitignore：忽略 dist/。
+
+建立完成後，請在本機跑一次 node scripts/build-site.mjs 驗證打包與撞名檢查是否正常運作。</code></pre>
+        </div>
+
+        <div class="info-card">
+          <h3>本機驗證方式（確認沒問題再推上 GitHub）</h3>
+          <p>在網站根目錄打開終端機執行 <code>node scripts/build-site.mjs</code>：</p>
+          <ul class="plain-list">
+            <li>看到 <code>✅ 建置完成</code>，且打開 <code>dist/</code> 只看到你的網站檔案（沒有 <code>redirects.json</code>、<code>README.md</code>、<code>scripts/</code>）就代表打包過濾成功。</li>
+            <li>可以臨時在 <code>redirects.json</code> 塞一筆跟既有子目錄同名的測試資料再跑一次，確認腳本真的會報錯擋下來（測完記得清回空陣列）。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 3 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-3-1" data-check="3-1">
+            <label for="chk-3-1">已建立 <code>redirects.json</code>、<code>scripts/build-site.mjs</code>、<code>.github/workflows/deploy.yml</code> 與 <code>.gitignore</code>。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-3-2" data-check="3-2">
+            <label for="chk-3-2">已在本機跑過 <code>node scripts/build-site.mjs</code>，確認建置與防撞名攔截都正常。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 4 ==================== -->
+      <section class="step-panel" id="step-4" data-step="4" data-title="步驟 4：建立線上管理表單與兩層安全鎖" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 4 / 7</p>
+          <h2 tabindex="-1">打造線上管理表單：搞懂「門簾鎖」與「真正鑰匙」的差別</h2>
+        </header>
+
+        <p class="intro-text">
+          接著在你的網站開一個管理用子目錄（以下以 <code>url-panel/</code> 示範），放一個純靜態網頁表單。做這個表單時，最重要、也最容易誤會的就是<strong>安全性分層</strong>：
+        </p>
+
+        <figure class="diagram-card">
+          <div class="diagram-scroll">
+            <svg class="diagram-svg" viewBox="0 0 820 220" role="img" aria-labelledby="svg-sec-title">
+              <title id="svg-sec-title">兩層安全防護示意圖：第一層為前端密碼門簾鎖，第二層為僅存於個人瀏覽器的 GitHub Fine-grained Token</title>
+              <rect x="8" y="8" width="804" height="204" rx="16" class="svg-canvas"/>
+
+              <!-- Layer 1 -->
+              <rect x="28" y="30" width="356" height="160" rx="12" class="svg-box-warn"/>
+              <text x="48" y="58" class="svg-badge-warn">第一層：進入密碼畫面（防一般路人誤入）</text>
+              <text x="48" y="86" class="svg-body-bold">例如自訂 4 位數密碼，採 SHA-256 雜湊比對</text>
+              <text x="48" y="112" class="svg-body">• 程式碼裡不直接寫明碼，擋掉隨手點進來的訪客</text>
+              <text x="48" y="136" class="svg-body">• 記住：前端密碼不能防專業駭客（F12 看得到程式）</text>
+              <text x="48" y="160" class="svg-body">• 就算未來 repo 轉 Private，Pages 網頁本身仍是公開的</text>
+
+              <!-- Plus -->
+              <text x="410" y="116" text-anchor="middle" class="svg-symbol">＋</text>
+
+              <!-- Layer 2 -->
+              <rect x="436" y="30" width="356" height="160" rx="12" class="svg-box-ok"/>
+              <text x="456" y="58" class="svg-badge-ok">第二層：本機瀏覽器 Token（真正的安全防線）</text>
+              <text x="456" y="86" class="svg-body-bold">Fine-grained Token 僅存你瀏覽器的 localStorage</text>
+              <text x="456" y="112" class="svg-body">• 絕對不寫進任何 HTML / JS 程式碼或 Git 紀錄</text>
+              <text x="456" y="136" class="svg-body">• 別人就算猜到第一層密碼，沒 Token 也完全無法改資料</text>
+              <text x="456" y="160" class="svg-body">• 只授權單一倉庫的 Contents 讀寫，風險縮到最小</text>
+            </svg>
+          </div>
+          <figcaption>正確心態：把進入密碼當「遮蔽門簾」，把只存在自己瀏覽器裡的 GitHub Token 當「真正能讀寫倉庫的大門鑰匙」。</figcaption>
+        </figure>
+
+        <div class="tool-card">
+          <div class="tool-head">
+            <div>
+              <h3>直接交給你的 AI 協作工具：線上管理表單提示詞</h3>
+              <p class="tool-desc">請先把提示詞裡的 <code>url-panel/</code>、<code>your-id/your-site</code>、<code>https://example.tw</code> 與示範密碼 <code>1234</code> 換成你自己的設定，再貼給 AI 生成。</p>
+            </div>
+          </div>
+
+          <div class="prompt-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="prompt-console">複製這段管理頁提示詞</button>
+            <span class="copy-status" data-copy-status="prompt-console" role="status" aria-live="polite"></span>
+          </div>
+
+          <pre class="prompt-box"><code id="prompt-console">請在我的網站目錄 url-panel/ 建立純前端的線上轉址管理表單（index.html、styles.css、app.js），加入 noindex 標籤且支援淺色／深色模式與手機操作，需求如下：
+
+1. 進入密碼保護：
+   - 進入前顯示密碼輸入畫面，以加鹽 SHA-256 雜湊比對密碼（例如 1234，不要在程式碼寫明碼），解鎖狀態記在 sessionStorage，並提供「鎖定」按鈕。
+2. GitHub Token 連線與到期提醒：
+   - 目標倉庫：your-id/your-site（分支 main），網站前綴：https://example.tw（無自訂網域可改為 https://your-id.github.io）。
+   - Token 僅儲存在瀏覽器 localStorage（絕不寫死在程式碼）。
+   - 提供選填「Token 到期日」欄位（附 90 天後／1 年後快捷鍵），到期前 14 天顯示提醒橫幅。
+   - 若 GitHub API 回傳 401（過期／無效）或 403（權限不足），顯示清楚中文錯誤橫幅與「前往 GitHub 重產 Token」直達連結。
+3. 即時撞名檢查（核心功能）：
+   - 連線後呼叫 GitHub API 取得根目錄所有子目錄與檔案清單，以及 redirects.json。
+   - 使用者在短網址名稱輸入框打字時，即時檢查格式（小寫英數字、-、_）與撞名（不分大小寫）；若與既有子目錄或檔案同名，立刻顯示紅字「此名稱不可用」並阻止送出。
+4. 完整管理與即時部署狀態：
+   - 支援新增、編輯、刪除（刪除前跳原生確認對話框）、搜尋篩選、一鍵複製短網址，以及選填 LINE / FB 預覽標題與說明。
+   - 右上角呼叫 Actions API 顯示最新部署狀態（「部署中…」自動輪詢至「已上線 ✓」）；若 Token 未開 Actions 唯讀權限則優雅降級不報錯。</code></pre>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 4 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-4-1" data-check="4-1">
+            <label for="chk-4-1">已建立線上管理頁目錄（含 <code>index.html</code>、<code>styles.css</code>、<code>app.js</code>），確認程式碼內完全沒有任何 Token。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-4-2" data-check="4-2">
+            <label for="chk-4-2">已將步驟 3 與步驟 4 新增的所有檔案 <code>git commit</code> 並 <code>git push</code> 到 GitHub 的 <code>main</code> 分支。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 5 ==================== -->
+      <section class="step-panel" id="step-5" data-step="5" data-title="步驟 5：切換 GitHub Pages 來源為 GitHub Actions" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 5 / 7</p>
+          <h2 tabindex="-1">一次性設定：把 GitHub Pages 部署來源切換成 GitHub Actions</h2>
+        </header>
+
+        <p class="intro-text">
+          把程式碼推上 GitHub 後，只需要到倉庫後台切一次開關，之後每次更新（不管是從電腦 push 還是從手機表單儲存）都會自動觸發雲端打包上線。
+        </p>
+
+        <figure class="diagram-card">
+          <div class="diagram-scroll">
+            <svg class="diagram-svg" viewBox="0 0 820 225" role="img" aria-labelledby="svg-pages-title">
+              <title id="svg-pages-title">GitHub Pages 切換部署來源步驟示意圖：從 Settings Pages 將 Source 改為 GitHub Actions 並確認 Actions 出現綠燈</title>
+              <rect x="8" y="8" width="804" height="209" rx="16" class="svg-canvas"/>
+
+              <!-- Step A -->
+              <rect x="28" y="30" width="236" height="164" rx="12" class="svg-box"/>
+              <text x="48" y="56" class="svg-badge-text">1. 進入 Pages 設定</text>
+              <text x="48" y="82" class="svg-mono-sm">Repo → Settings → Pages</text>
+              <rect x="48" y="98" width="196" height="36" rx="8" class="svg-field-ok"/>
+              <text x="60" y="121" class="svg-field-sm">Source: GitHub Actions ▾</text>
+              <text x="48" y="158" class="svg-small">從 Deploy from a branch</text>
+              <text x="48" y="176" class="svg-small">下拉改選 GitHub Actions</text>
+
+              <line x1="268" y1="112" x2="300" y2="112" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <!-- Step B -->
+              <rect x="304" y="30" width="236" height="164" rx="12" class="svg-box"/>
+              <text x="324" y="56" class="svg-badge-text">2. 確認 Actions 紀錄</text>
+              <text x="324" y="82" class="svg-mono-sm">Repo → Actions 分頁</text>
+              <rect x="324" y="98" width="196" height="44" rx="8" class="svg-box-ok"/>
+              <text x="336" y="118" class="svg-badge-ok">✓ Deploy to GitHub Pages</text>
+              <text x="336" y="135" class="svg-small">約 15～30 秒完成</text>
+              <text x="324" y="164" class="svg-small">若推上去時還沒切換而失敗，</text>
+              <text x="324" y="180" class="svg-small">點進去按 Re-run all jobs 即可</text>
+
+              <line x1="544" y1="112" x2="576" y2="112" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <!-- Step C -->
+              <rect x="580" y="30" width="212" height="164" rx="12" class="svg-box-ok"/>
+              <text x="600" y="56" class="svg-badge-ok">3. 網址立即可開</text>
+              <text x="600" y="88" class="svg-heading">上線完成！</text>
+              <text x="600" y="116" class="svg-mono-sm">https://example.tw/</text>
+              <text x="600" y="136" class="svg-mono-sm">https://example.tw/url-panel/</text>
+              <text x="600" y="168" class="svg-small">自訂網域與 HTTPS 皆不變</text>
+            </svg>
+          </div>
+          <figcaption>若有自訂網域，只要倉庫原本有 <code>CNAME</code> 檔且建置腳本會複製它，自訂網域與 HTTPS 憑證會無縫銜接；若使用免費的 <code>your-id.github.io</code> 網址，則不需要 <code>CNAME</code> 檔也能直接運作。</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>切換前大家最常擔心的 3 個問題</h3>
+          <ul class="plain-list">
+            <li><strong>我原本的網站和子網頁會不見嗎？</strong> 不會！打包腳本會原封不動複製所有既有網頁與子目錄，原本的網站照常顯示。</li>
+            <li><strong>GitHub Actions 會收費嗎？</strong> 公開倉庫（Public）完全無限免費；若是私人倉庫搭配 GitHub Education（Pro），每月也有 3,000 分鐘免費額度，我們這種打包每次只跑約 20 秒，個人使用完全用不完。</li>
+            <li><strong>以後我在電腦加新子網頁做法有變嗎？</strong> 完全沒變，一樣照常寫完 <code>git push</code>，Actions 會自動幫你把新子網頁跟既有短網址一起發佈上線。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 5 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-5-1" data-check="5-1">
+            <label for="chk-5-1">已在倉庫 <code>Settings → Pages</code> 將 Source 切換為 <strong>GitHub Actions</strong>。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-5-2" data-check="5-2">
+            <label for="chk-5-2">在 <code>Actions</code> 分頁看到綠色勾勾，且打開管理頁網址能正常看到密碼解鎖畫面。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 6 ==================== -->
+      <section class="step-panel" id="step-6" data-step="6" data-title="步驟 6：申請最小權限 Fine-grained Token" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 6 / 7</p>
+          <h2 tabindex="-1">申請最小權限 Token：只給這一個倉庫、只開必要權限</h2>
+        </header>
+
+        <p class="intro-text">
+          為了讓線上管理表單能替你更新 <code>redirects.json</code>，請前往 GitHub 的 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">New Fine-grained Personal Access Token</a> 頁面建立一把「專用小鑰匙」。千萬不要使用權限過大的舊版 Classic Token！
+        </p>
+
+        <figure class="diagram-card">
+          <div class="diagram-scroll">
+            <svg class="diagram-svg" viewBox="0 0 820 315" role="img" aria-labelledby="svg-pat-title">
+              <title id="svg-pat-title">GitHub Fine-grained Personal Access Token 最小權限設定示意表</title>
+              <rect x="8" y="8" width="804" height="299" rx="16" class="svg-canvas"/>
+
+              <!-- Left: Basic -->
+              <rect x="28" y="28" width="356" height="258" rx="12" class="svg-box"/>
+              <text x="48" y="54" class="svg-badge-text">上半部：名稱、效期與指定倉庫</text>
+
+              <text x="48" y="82" class="svg-label">Token name</text>
+              <rect x="48" y="90" width="316" height="32" rx="6" class="svg-field-ok"/>
+              <text x="60" y="111" class="svg-mono-sm">site-url-panel（自訂好認的名稱）</text>
+
+              <text x="48" y="144" class="svg-label">Expiration（建議設 1 年，上限 365 天）</text>
+              <rect x="48" y="152" width="316" height="32" rx="6" class="svg-field-muted"/>
+              <text x="60" y="173" class="svg-field-sm">Custom → 選一年後的日期（記下來！）</text>
+
+              <text x="48" y="208" class="svg-label">Repository access（⚠ 務必選單一倉庫）</text>
+              <rect x="48" y="216" width="316" height="50" rx="6" class="svg-box-accent"/>
+              <text x="60" y="237" class="svg-field-sm">● Only select repositories</text>
+              <text x="74" y="256" class="svg-mono-sm">✓ your-id/your-site（只勾網站這 1 個）</text>
+
+              <!-- Right: Permissions -->
+              <rect x="406" y="28" width="386" height="258" rx="12" class="svg-box"/>
+              <text x="426" y="54" class="svg-badge-text">下半部：Repository permissions（只要這 3 項）</text>
+
+              <rect x="426" y="72" width="346" height="52" rx="8" class="svg-box-ok"/>
+              <text x="440" y="94" class="svg-body-bold">Contents</text>
+              <text x="440" y="112" class="svg-small">讀取根目錄防撞名＋寫入 redirects.json</text>
+              <text x="758" y="102" text-anchor="end" class="svg-badge-ok">Read and write</text>
+
+              <rect x="426" y="136" width="346" height="52" rx="8" class="svg-box-accent"/>
+              <text x="440" y="158" class="svg-body-bold">Actions（選填）</text>
+              <text x="440" y="176" class="svg-small">讓管理頁顯示「部署中／已上線 ✓」</text>
+              <text x="758" y="166" text-anchor="end" class="svg-badge-text">Read-only</text>
+
+              <rect x="426" y="200" width="346" height="44" rx="8" class="svg-field-muted"/>
+              <text x="440" y="220" class="svg-body-bold">Metadata</text>
+              <text x="440" y="236" class="svg-small">系統自動帶入的必備權限</text>
+              <text x="758" y="226" text-anchor="end" class="svg-muted">Read-only</text>
+
+              <text x="426" y="268" class="svg-small">Account permissions 保持 0（完全不需要勾）</text>
+            </svg>
+          </div>
+          <figcaption>按下 <strong>Generate token</strong> 後，GitHub 只會完整顯示這串 <code>github_pat_...</code> 一次，請立刻複製並妥善收進你的密碼管理工具。</figcaption>
+        </figure>
+
+        <div class="callout callout-info">
+          <h3>一定要買自訂網域才能做嗎？不用！三種網址都能套用</h3>
+          <ul class="plain-list">
+            <li><strong>完全免費（帳號主站）</strong>：建立與 GitHub 帳號同名的倉庫 <code>your-id.github.io</code>，短網址就是 <code>https://your-id.github.io/demo</code>（0 元免買網域，也不需 <code>CNAME</code> 檔）。</li>
+            <li><strong>完全免費（獨立小倉庫）</strong>：建立例如名為 <code>go</code> 的專案倉庫，短網址會是 <code>https://your-id.github.io/go/demo</code>（只需把腳本與管理頁的網站前綴設成 <code>https://your-id.github.io/go</code>）。</li>
+            <li><strong>進階好記（自訂網域）</strong>：若已購買個人網域（如 <code>example.tw</code>）並綁定 <code>CNAME</code>，就能擁有最簡短的 <code>https://example.tw/demo</code>。</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-warn">
+          <h3>貼進管理頁時的兩個小提醒</h3>
+          <ul class="plain-list">
+            <li><strong>每個瀏覽器／裝置各自儲存</strong>：因為 Token 是安全地存在瀏覽器本機的 <code>localStorage</code>，所以電腦 Chrome、家裡筆電和手機 Safari 第一次打開時要各自貼一次；之後打開就會自動連線，不用重複貼。</li>
+            <li><strong>順手填入到期日</strong>：貼上 Token 時一起填上剛剛選的 1 年到期日，剩 14 天時管理頁頂部會自動跳黃色橫幅提醒你換新；就算忘記換，過期時也會跳出明確的 401 中文提示引導你重產。</li>
+          </ul>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>步驟 6 檢查清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-6-1" data-check="6-1">
+            <label for="chk-6-1">已建立只限單一網站倉庫的 Fine-grained Token（<code>Contents: Read and write</code>、<code>Actions: Read-only</code>）。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-6-2" data-check="6-2">
+            <label for="chk-6-2">已打開線上管理頁輸入自訂密碼解鎖，貼上 Token 並設定到期日，看到「已連線 ✓」。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ==================== STEP 7 ==================== -->
+      <section class="step-panel" id="step-7" data-step="7" data-title="步驟 7：實測驗收與日常雙軌維護" hidden>
+        <header class="panel-head">
+          <p class="step-tag">步驟 7 / 7</p>
+          <h2 tabindex="-1">三項上線驗收，再加上一條防覆蓋的日常協作習慣</h2>
+        </header>
+
+        <p class="intro-text">
+          連線完成後，馬上花 1 分鐘做完下面三項驗收測試，全部通過就代表你的個人自訂短網址服務正式服役了！
+        </p>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>上線必測三件事</h3>
+            <ol class="plain-list">
+              <li><strong>撞名攔截測試</strong>：在短網址欄輸入網站既有的子目錄名稱（例如 <code>about</code>），確認表單立刻跳紅字「此名稱不可用」。</li>
+              <li><strong>建立測試轉址</strong>：建立一筆例如 <code>demo</code> → 目標網址，按下發佈，約 30–60 秒後右上角顯示 <code>已上線 ✓</code>。</li>
+              <li><strong>實測跳轉與分享</strong>：打開 <code>https://example.tw/demo</code> 確認瞬間跳轉成功，也確認清單上的「複製」「編輯」「刪除」都能正常運作。</li>
+            </ol>
+          </div>
+
+          <div class="info-card">
+            <h3>日常維護：在電腦新增子網頁前先 pull</h3>
+            <p>因為線上管理頁會直接更新遠端的 <code>redirects.json</code>，以後要在電腦本機寫新子網頁前，養成習慣先跑一行：</p>
+            <p><code>git pull --rebase</code></p>
+            <p class="small-tip"><strong>忘了先 pull 怎麼辦？</strong> 不用緊張！Git 在你 <code>git push</code> 時會自動擋下來（不會蓋掉線上轉址），補跑一次 <code>git pull --rebase</code> 再 <code>git push</code> 就會安全合併。</p>
+          </div>
+        </div>
+
+        <figure class="diagram-card">
+          <div class="diagram-scroll">
+            <svg class="diagram-svg" viewBox="0 0 820 190" role="img" aria-labelledby="svg-sync-title">
+              <title id="svg-sync-title">手機線上新增轉址與本機新增子網頁的雙軌同步示意圖</title>
+              <rect x="8" y="8" width="804" height="174" rx="16" class="svg-canvas"/>
+
+              <rect x="28" y="34" width="218" height="122" rx="12" class="svg-box-accent"/>
+              <text x="137" y="60" text-anchor="middle" class="svg-badge-text">外出／手機操作</text>
+              <text x="137" y="88" text-anchor="middle" class="svg-heading">線上管理表單</text>
+              <text x="137" y="112" text-anchor="middle" class="svg-body">透過 GitHub API</text>
+              <text x="137" y="132" text-anchor="middle" class="svg-body">直接更新遠端 redirects.json</text>
+
+              <line x1="250" y1="95" x2="296" y2="95" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <rect x="302" y="34" width="216" height="122" rx="12" class="svg-box-ok"/>
+              <text x="410" y="60" text-anchor="middle" class="svg-badge-ok">單一真實來源</text>
+              <text x="410" y="88" text-anchor="middle" class="svg-heading">GitHub main 分支</text>
+              <text x="410" y="112" text-anchor="middle" class="svg-body">每次變更都自動觸發</text>
+              <text x="410" y="132" text-anchor="middle" class="svg-body">Actions 建置＋防撞名</text>
+
+              <line x1="572" y1="95" x2="524" y2="95" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+              <line x1="524" y1="115" x2="572" y2="115" class="svg-arrow" marker-end="url(#arrow-teal)"/>
+
+              <rect x="576" y="34" width="216" height="122" rx="12" class="svg-box"/>
+              <text x="684" y="60" text-anchor="middle" class="svg-badge-text">回到電腦寫新網頁</text>
+              <text x="684" y="88" text-anchor="middle" class="svg-heading">本機專案目錄</text>
+              <text x="684" y="112" text-anchor="middle" class="svg-body">先 git pull --rebase</text>
+              <text x="684" y="132" text-anchor="middle" class="svg-body">檢查沒撞名再 push</text>
+            </svg>
+          </div>
+          <figcaption>如果平常都會請 AI 助手協作改網站，強烈建議在專案根目錄放一份 <code>AGENTS.md</code>，寫明「動手前必先 <code>git pull --rebase</code> 並讀 <code>redirects.json</code> 防撞名」，AI 每次都會自動記得！</figcaption>
+        </figure>
+
+        <div class="callout callout-ok">
+          <h3>恭喜完成！</h3>
+          <p>你現在擁有一套完全掌握在自己手上、零月費、不會塞亂資料夾，而且能從手機隨時管理的個人專屬轉址系統。未來若開通 GitHub Education（Pro）將倉庫轉成 Private，原始碼與轉址名單也能進一步隱藏不公開！</p>
+        </div>
+
+        <fieldset class="checklist-box">
+          <legend>最後確認清單</legend>
+          <div class="check-item">
+            <input type="checkbox" id="chk-7-1" data-check="7-1">
+            <label for="chk-7-1">已實測撞名攔截（輸入既有子目錄名會顯示不可用）與至少一筆真實短網址跳轉成功。</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="chk-7-2" data-check="7-2">
+            <label for="chk-7-2">已在專案記錄協作守則（如 <code>AGENTS.md</code>），提醒自己與 AI 動手前先 <code>git pull --rebase</code>。</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Bottom Prev / Next pager -->
+      <nav class="step-pager" aria-label="上下步驟切換">
+        <button type="button" class="btn btn-secondary" id="btn-prev" disabled>← 上一步</button>
+        <span class="pager-status" id="pager-status" aria-live="polite">第 1 步，共 7 步</span>
+        <button type="button" class="btn btn-primary" id="btn-next">下一步 →</button>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>阿凱老師教學製作</strong>｜本頁所有網域、帳號、目錄與密碼皆為教學示範用虛構範例，不含任何真實個人設定。</p>
+      <p><a href="../">回到首頁</a></p>
+    </footer>
+  </div>
+</body>
+</html>
