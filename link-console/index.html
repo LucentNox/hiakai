@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>轉址管理台｜hiakai.tw</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3Eh%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <!-- Gate: passcode lock -->
+  <main id="gate-view" class="gate-stage">
+    <section class="card gate-card" aria-labelledby="gate-heading">
+      <p class="eyebrow">hiakai.tw</p>
+      <h1 id="gate-heading">轉址管理台</h1>
+      <p class="subtitle">請輸入管理密碼以進入控制台。</p>
+
+      <form id="passcode-form" class="stack" novalidate aria-labelledby="gate-heading">
+        <div class="field">
+          <label for="passcode-input">管理密碼 <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-with-action">
+            <input
+              id="passcode-input"
+              name="passcode"
+              type="password"
+              inputmode="numeric"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+              data-error="passcode-error"
+              aria-invalid="false"
+            >
+            <button
+              id="toggle-passcode"
+              type="button"
+              class="btn btn-ghost btn-icon-text"
+              aria-pressed="false"
+              aria-controls="passcode-input"
+            >顯示</button>
+          </div>
+          <p id="passcode-error" class="field-error" hidden></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">解鎖進入</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Main console (hidden until unlocked) -->
+  <div id="console-view" class="shell" hidden>
+    <header class="topbar">
+      <div class="topbar-title">
+        <p class="eyebrow">hiakai.tw</p>
+        <h1 id="console-heading" tabindex="-1">自訂轉址管理台</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <a id="deploy-status" class="status-pill status-idle" href="https://github.com/LucentNox/hiakai/actions" target="_blank" rel="noopener noreferrer" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="deploy-status-text">尚未連線</span>
+        </a>
+        <button id="refresh-btn" type="button" class="btn btn-secondary">重新同步</button>
+        <button id="lock-btn" type="button" class="btn btn-ghost">鎖定</button>
+      </div>
+    </header>
+
+    <main class="container stack-lg">
+      <!-- Alerts area -->
+      <div id="expiry-banner" class="banner banner-warn" role="status" hidden>
+        <div class="banner-body">
+          <strong id="expiry-banner-title">Token 即將到期</strong>
+          <p id="expiry-banner-text"></p>
+        </div>
+        <div class="banner-actions">
+          <a class="btn btn-secondary" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">前往 GitHub 產生新 Token</a>
+          <button id="open-token-from-expiry" type="button" class="btn btn-ghost">更新設定</button>
+        </div>
+      </div>
+
+      <div id="auth-banner" class="banner banner-danger" role="alert" hidden>
+        <div class="banner-body">
+          <strong id="auth-banner-title">GitHub 驗證失敗</strong>
+          <p id="auth-banner-text"></p>
+        </div>
+        <div class="banner-actions">
+          <a class="btn btn-secondary" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">前往 GitHub 重產 Token</a>
+          <button id="open-token-from-auth" type="button" class="btn btn-ghost">修改 Token</button>
+        </div>
+      </div>
+
+      <div id="flash-banner" class="banner banner-success" role="status" hidden>
+        <div class="banner-body">
+          <p id="flash-banner-text"></p>
+        </div>
+        <button id="close-flash-btn" type="button" class="btn btn-ghost" aria-label="關閉訊息">關閉</button>
+      </div>
+
+      <!-- Token settings panel -->
+      <section class="card" aria-labelledby="token-heading">
+        <details id="token-panel" open>
+          <summary class="panel-summary">
+            <span id="token-heading" class="panel-title">GitHub Token 連線設定</span>
+            <span id="token-summary-badge" class="badge badge-muted">未設定</span>
+          </summary>
+
+          <div class="panel-content stack">
+            <p class="hint">
+              Token 只儲存在你目前瀏覽器的本機空間（<code>localStorage</code>），不會寫入程式碼或傳到第三方伺服器。
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">前往 GitHub 建立 Fine-grained Token ↗</a>
+            </p>
+            <ul class="hint-list">
+              <li><strong>Repository access</strong>：選 <code>Only select repositories</code> → <code>LucentNox/hiakai</code></li>
+              <li><strong>Permissions</strong>：<code>Contents: Read and write</code>（必填）、<code>Actions: Read-only</code>（選填，用於顯示部署狀態）</li>
+            </ul>
+
+            <form id="token-form" class="stack" novalidate aria-labelledby="token-heading">
+              <div class="field">
+                <label for="token-input">GitHub Fine-grained Token <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-with-action">
+                  <input
+                    id="token-input"
+                    name="token"
+                    type="password"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="github_pat_..."
+                    required
+                    data-error="token-error"
+                    aria-invalid="false"
+                  >
+                  <button
+                    id="toggle-token"
+                    type="button"
+                    class="btn btn-ghost btn-icon-text"
+                    aria-pressed="false"
+                    aria-controls="token-input"
+                  >顯示</button>
+                </div>
+                <p id="token-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="token-expiry-input">Token 到期日（選填，用於提前 14 天提醒）</label>
+                <div class="expiry-row">
+                  <input id="token-expiry-input" name="tokenExpiry" type="date" aria-invalid="false">
+                  <button id="preset-90d" type="button" class="btn btn-secondary">90 天後</button>
+                  <button id="preset-365d" type="button" class="btn btn-secondary">1 年後</button>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button id="save-token-btn" type="submit" class="btn btn-primary">儲存並連線</button>
+                <button id="clear-token-btn" type="button" class="btn btn-danger-outline">清除本機 Token</button>
+              </div>
+            </form>
+          </div>
+        </details>
+      </section>
+
+      <!-- Create / Edit redirect form -->
+      <section id="editor-section" class="card" aria-labelledby="editor-heading">
+        <div class="section-header">
+          <h2 id="editor-heading">新增轉址</h2>
+          <button id="cancel-edit-btn" type="button" class="btn btn-ghost" hidden>取消編輯</button>
+        </div>
+
+        <form id="redirect-form" class="stack" novalidate aria-labelledby="editor-heading">
+          <div class="field">
+            <label for="slug-input">短網址名稱 <span class="req" aria-hidden="true">*</span></label>
+            <div class="slug-prefix-group">
+              <span class="slug-prefix" aria-hidden="true">hiakai.tw/</span>
+              <input
+                id="slug-input"
+                name="slug"
+                type="text"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                placeholder="例如：cezi"
+                required
+                maxlength="64"
+                aria-describedby="slug-hint"
+                data-error="slug-error"
+                aria-invalid="false"
+              >
+            </div>
+            <p id="slug-hint" class="hint">僅限小寫英數字、<code>-</code>、<code>_</code>（不可由符號開頭或結尾），會自動即時檢查是否與網站既有子目錄同名。</p>
+            <div id="slug-status" class="slug-status" hidden></div>
+            <p id="slug-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="url-input">目標網址 <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              placeholder="https://example.com/..."
+              required
+              data-error="url-error"
+              aria-invalid="false"
+            >
+            <p id="url-error" class="field-error" hidden></p>
+          </div>
+
+          <details id="meta-details" class="sub-details">
+            <summary>LINE / FB 分享預覽設定（選填）</summary>
+            <div class="stack sub-details-body">
+              <div class="field">
+                <label for="title-input">預覽標題</label>
+                <input
+                  id="title-input"
+                  name="title"
+                  type="text"
+                  maxlength="120"
+                  enterkeyhint="next"
+                  placeholder="留空則顯示「正在前往…｜hiakai.tw」"
+                  aria-invalid="false"
+                >
+              </div>
+              <div class="field">
+                <label for="desc-input">預覽說明</label>
+                <textarea
+                  id="desc-input"
+                  name="description"
+                  rows="2"
+                  maxlength="240"
+                  placeholder="留空則顯示目標網址"
+                  aria-invalid="false"
+                ></textarea>
+              </div>
+            </div>
+          </details>
+
+          <div class="button-row">
+            <button id="submit-redirect-btn" type="submit" class="btn btn-primary">新增並發佈</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Redirects list -->
+      <section class="card stack" aria-labelledby="list-heading">
+        <div class="section-header">
+          <div class="title-with-count">
+            <h2 id="list-heading">現有轉址清單</h2>
+            <span id="redirects-count" class="badge">0 筆</span>
+          </div>
+        </div>
+
+        <search>
+          <form id="search-form" class="search-bar" role="search">
+            <label for="search-input" class="visually-hidden">搜尋轉址</label>
+            <input
+              id="search-input"
+              name="q"
+              type="search"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="搜尋短名、目標網址或標題…"
+            >
+          </form>
+        </search>
+
+        <div id="redirects-list" class="redirect-list" aria-live="polite"></div>
+
+        <details id="occupied-details" class="sub-details">
+          <summary>目前受保護的既有子目錄與保留名稱（<span id="occupied-count">0</span> 個）</summary>
+          <div id="occupied-chips" class="chip-list"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <!-- Delete confirmation modal dialog -->
+  <dialog id="delete-dialog" closedby="any" aria-labelledby="delete-dialog-title">
+    <h1 id="delete-dialog-title" class="dialog-title">確定要刪除這筆轉址？</h1>
+    <p id="delete-dialog-desc" class="dialog-desc"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-secondary" autofocus>取消</button>
+      <button type="submit" value="delete" class="btn btn-danger">確認刪除</button>
+    </form>
+  </dialog>
+
+  <!-- Single polite live region for validation error announcements -->
+  <div id="a11y-announcer" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>
